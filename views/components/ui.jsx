@@ -132,6 +132,110 @@ export function VideoEmbed({
   );
 }
 
+// §Components `carousel-controls` and reference/spec/04-frontend.md
+// §JavaScript `carousel.js`: the track is a native horizontal scroller, so the
+// slides stay reachable when JavaScript is off; `initCarousel` only drives the
+// buttons, the disabled states and the progress thumb. The track is focusable
+// (`tabindex="0"`) because a scrollable region needs keyboard access.
+// `variant="mobile-only"` is the News and Facility pattern: from `lg` the track
+// becomes a plain grid and the controls disappear.
+const CAROUSEL_LABELS = {
+  previous: 'Previous slide',
+  next: 'Next slide'
+};
+
+// A rendered JSX element is the array of its own parts (`Raw` markers and
+// strings), so a single child has to be wrapped before the map. A list of
+// slides is either an array of those arrays, or an array of plain values
+// without any element part in it.
+function carouselSlides(children) {
+  if (children == null || children === false) {
+    return [];
+  }
+  if (!Array.isArray(children)) {
+    return [ children ];
+  }
+  const isRenderedElementPart = (part) => part &&
+    typeof part === 'object' &&
+    typeof part.html === 'string';
+  const singleElement = children.length > 0 &&
+    !children.some((part) => Array.isArray(part)) &&
+    children.some(isRenderedElementPart);
+  const slides = singleElement ? [ children ] : children;
+  return slides.filter((slide) => slide != null && slide !== false);
+}
+
+export function Carousel({
+  apos, label, variant = 'desktop', children
+}) {
+  const slides = carouselSlides(children);
+  if (slides.length === 0) {
+    return null;
+  }
+  const total = slides.length;
+  const mobileOnly = variant === 'mobile-only';
+  // Without JavaScript the thumb shows one slide's share of the track; the
+  // module replaces it with the measured visible ÷ total ratio.
+  const defaultThumb = `${Math.round(1000 / total) / 10}%`;
+  return (
+    <div
+      className={`c-carousel${mobileOnly ? ' c-carousel--mobile-only' : ''}`}
+      data-carousel={mobileOnly ? 'mobile-only' : 'desktop'}
+    >
+      <div
+        className='c-carousel__track'
+        role='region'
+        aria-roledescription='carousel'
+        aria-label={label}
+        tabindex='0'
+        data-carousel-track
+      >
+        {slides.map((slide, index) => (
+          <div
+            className='c-carousel__slide'
+            role='group'
+            aria-roledescription='slide'
+            aria-label={`${index + 1} of ${total}`}
+            data-carousel-slide
+          >
+            {slide}
+          </div>
+        ))}
+      </div>
+      <div className='c-carousel__controls'>
+        {/* The progress bar duplicates the track position, so assistive tech
+            gets the slides themselves and not a second status. */}
+        <div className='c-carousel__progress' aria-hidden='true'>
+          <span
+            className='c-carousel__progress-thumb'
+            style={`inline-size: ${defaultThumb}`}
+            data-carousel-progress
+          />
+        </div>
+        <div className='c-carousel__buttons'>
+          <button
+            className='c-carousel__button c-carousel__button--prev'
+            type='button'
+            aria-label={CAROUSEL_LABELS.previous}
+            data-carousel-prev
+            disabled
+          >
+            <Icon apos={apos} name='chevron-left' />
+          </button>
+          <button
+            className='c-carousel__button c-carousel__button--next'
+            type='button'
+            aria-label={CAROUSEL_LABELS.next}
+            data-carousel-next
+          >
+            <Icon apos={apos} name='chevron-right' />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // Images always go through this component: `srcset` from Apostrophe's image
 // sizes, `sizes` from the caller, intrinsic width and height to prevent layout
 // shift, and `alt` from the image piece (reference/spec/04-frontend.md
