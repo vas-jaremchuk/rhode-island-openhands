@@ -40,6 +40,8 @@ describe('shared UI components', function () {
   let site;
   let ui;
   let flatten;
+  let h;
+  let Fragment;
 
   // JSX is compiled by the require hook Apostrophe installs at boot, so the
   // component library and the runtime can only be loaded after `startApos`.
@@ -48,7 +50,9 @@ describe('shared UI components', function () {
   before(async () => {
     site = await startApos({ db });
     ui = require(path.join(REPO_ROOT, 'views/components/ui.jsx'));
-    ({ flatten } = require('apostrophe/modules/@apostrophecms/template/lib/jsxRuntime.js'));
+    ({
+      flatten, h, Fragment
+    } = require('apostrophe/modules/@apostrophecms/template/lib/jsxRuntime.js'));
   });
 
   after(async () => {
@@ -330,6 +334,108 @@ describe('shared UI components', function () {
       assert.equal(await render(ui.VideoEmbed({
         apos: site.apos,
         video: null
+      })), '');
+    });
+  });
+
+  describe('Carousel', () => {
+    const card = (text) => h('article', { className: 'c-slide-card' }, text);
+
+    it('renders the track, its slides and the §Components controls', async () => {
+      const html = await render(h(
+        ui.Carousel,
+        {
+          apos: site.apos,
+          label: 'Community posts'
+        },
+        card('One'),
+        card('Two'),
+        card('Three')
+      ));
+
+      assert.match(html, /^<div class="c-carousel" data-carousel="desktop">/);
+      assert.match(
+        html,
+        /<div class="c-carousel__track" role="region" aria-roledescription="carousel" aria-label="Community posts" tabindex="0" data-carousel-track>/
+      );
+      assert.equal((html.match(/class="c-carousel__slide"/g) || []).length, 3);
+      assert.equal((html.match(/role="group"/g) || []).length, 3);
+      assert.match(html, /aria-label="1 of 3"/);
+      assert.match(html, /aria-label="3 of 3"/);
+      assert.match(html, /<div class="c-carousel__controls">/);
+      assert.match(html, /<div class="c-carousel__progress" aria-hidden="true">/);
+      // Without JavaScript the thumb is one slide's share of the track.
+      assert.match(
+        html,
+        /<span class="c-carousel__progress-thumb" style="inline-size: 33.3%" data-carousel-progress><\/span>/
+      );
+    });
+
+    it('disables previous at the start and names both buttons', async () => {
+      const html = await render(h(ui.Carousel, {
+        apos: site.apos,
+        label: 'News'
+      }, card('One'), card('Two')));
+
+      assert.match(
+        html,
+        /<button class="c-carousel__button c-carousel__button--prev" type="button" aria-label="Previous slide" data-carousel-prev disabled>/
+      );
+      assert.match(
+        html,
+        /<button class="c-carousel__button c-carousel__button--next" type="button" aria-label="Next slide" data-carousel-next>/
+      );
+      assert.doesNotMatch(html, /data-carousel-next disabled/);
+      assert.match(html, /#chevron-left/);
+      assert.match(html, /#chevron-right/);
+    });
+
+    it('turns the mobile-only variant into a grid from `lg`', async () => {
+      const html = await render(h(ui.Carousel, {
+        apos: site.apos,
+        label: 'Latest news',
+        variant: 'mobile-only'
+      }, card('One'), card('Two')));
+
+      assert.match(html, /^<div class="c-carousel c-carousel--mobile-only" data-carousel="mobile-only">/);
+      // An unknown variant behaves like the default rather than emitting a
+      // class the stylesheet does not define.
+      const fallback = await render(h(ui.Carousel, {
+        apos: site.apos,
+        label: 'News',
+        variant: 'nonsense'
+      }, card('One')));
+      assert.match(fallback, /^<div class="c-carousel" data-carousel="desktop">/);
+    });
+
+    it('treats a single JSX child as one slide', async () => {
+      const html = await render(h(ui.Carousel, {
+        apos: site.apos,
+        label: 'One item'
+      }, card('Only')));
+
+      assert.equal((html.match(/class="c-carousel__slide"/g) || []).length, 1);
+      assert.match(html, /aria-label="1 of 1"/);
+      assert.match(html, /style="inline-size: 100%"/);
+    });
+
+    it('accepts a fragment of slides as the single child', async () => {
+      const html = await render(h(
+        ui.Carousel,
+        {
+          apos: site.apos,
+          label: 'Facility'
+        },
+        h(Fragment, null, card('One'), card('Two'), card('Three'))
+      ));
+
+      assert.equal((html.match(/class="c-carousel__slide"/g) || []).length, 3);
+    });
+
+    it('renders nothing without slides', async () => {
+      assert.equal(await render(h(ui.Carousel, {
+        apos: site.apos,
+        label: 'Empty'
       })), '');
     });
   });

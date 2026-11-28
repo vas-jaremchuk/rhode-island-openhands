@@ -196,6 +196,168 @@
   block-size: 100%;
 }
 
+// §Components `carousel-controls` — reference/spec/04-frontend.md
+// §JavaScript `carousel.js`: the slides live in a native horizontal scroller
+// (works without JavaScript), so only the visual frame lives here.
+.c-carousel {
+  display: flex;
+  flex-direction: column;
+}
+
+.c-carousel__track {
+  display: flex;
+  gap: var(--gutter);
+  order: 1;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  // The design shows no scrollbar; the chevrons and the progress bar are the
+  // visible controls.
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.c-carousel__slide {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+// Below `lg` the controls sit under the track: progress bar left, chevrons
+// right (§Components `carousel-controls` mobile: chevrons 23 / 24 wide, 48
+// tall, gap 12; track 276 × 4, thumb --c-blue).
+.c-carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  order: 2;
+  // The mobile renders leave about 26 px between the cards and the controls
+  // (reference/screens/community@375.png); 24 px is the nearest round value.
+  margin-block-start: 24px;
+}
+
+.c-carousel__progress {
+  position: relative;
+  flex: 0 1 276px;
+  block-size: 4px;
+  background: var(--c-track);
+}
+
+.c-carousel__progress-thumb {
+  position: absolute;
+  inset-block: 0;
+  display: block;
+  background: var(--c-blue);
+}
+
+.c-carousel__buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.c-carousel__button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 23px;
+  block-size: 48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--c-blue);
+  cursor: pointer;
+
+  &--next {
+    inline-size: 24px;
+  }
+
+  // §Accessibility `carousel-controls`: the glyph stays 23 / 24 × 48 but the
+  // hit area grows to 44 × 44, centred on the glyph. The gutter that the
+  // buttons sit in keeps it on screen; the two areas meet only in the middle
+  // of the 12 px gap between them.
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: 44px;
+    block-size: 44px;
+    translate: -50% -50%;
+  }
+
+  .c-icon {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  &:disabled {
+    opacity: .4;
+    cursor: default;
+  }
+}
+
+// §Components `carousel-controls` desktop: two 60 × 60 --c-surface squares,
+// blue 20 px chevrons, gap 10, top right of the section. The progress bar is
+// the mobile control only.
+@include mq(lg) {
+  .c-carousel__controls {
+    order: 1;
+    justify-content: flex-end;
+    margin-block: 0 24px;
+  }
+
+  .c-carousel__track {
+    order: 2;
+  }
+
+  .c-carousel__progress {
+    display: none;
+  }
+
+  .c-carousel__buttons {
+    gap: 10px;
+  }
+
+  .c-carousel__button {
+    inline-size: 60px;
+    block-size: 60px;
+    background: var(--c-surface);
+
+    &::before {
+      display: none;
+    }
+
+    .c-icon {
+      inline-size: 20px;
+      block-size: 20px;
+    }
+  }
+}
+
+// §JavaScript: `data-carousel="mobile-only"` (News, Facility collage) is a
+// carousel below `lg` and a plain one-row grid from `lg`.
+.c-carousel--mobile-only {
+  @include mq(lg) {
+    .c-carousel__controls {
+      display: none;
+    }
+
+    .c-carousel__track {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      gap: var(--gutter);
+      order: 1;
+      overflow: visible;
+      scroll-snap-type: none;
+    }
+  }
+}
+
 // Site chrome — reference/spec/02-design-system.md node map rows 1 (header) and
 // 10 (footer), reference/spec/04-frontend.md §Section layouts, Q-5 (mobile
 // header is the logo only) and Q-6 (the footer is an empty block).
