@@ -1,0 +1,105 @@
+// Facility (collage) — reference/spec/02-design-system.md §Components
+// `image-collage` (node 2279:179), §Section layouts row 2 and
+// reference/screens/facility@1440.png / @375.png. Tokens only.
+//
+// The shared widget also renders Education (`partners`), whose styles land with
+// that Task; this file names the Facility block only.
+// The widget bundle is built on its own, so it cannot reach the asset bundle's
+// `mq()` mixin; the breakpoints are `$bp-md` / `$bp-lg` (768 / 1200 px).
+.s-facility {
+  background: var(--c-white);
+  // §Typography `title-xl`: Facility tracking is 5.06 px at the 62 px desktop
+  // title (Q-4 keeps the per-section value); 5.06 / 62 = 0.0816em, so it
+  // scales with the 38 px mobile title too.
+  --title-tracking: 0.0816em;
+}
+
+// §Layout: heading → lead 20 / 24, lead → video 36.
+.s-facility__lead {
+  max-inline-size: 708px;
+  margin-inline: auto;
+  margin-block-start: 20px;
+  color: var(--c-text);
+  text-align: center;
+
+  @media (min-width: 768px) {
+    margin-block-start: 24px;
+  }
+}
+
+.s-facility__video {
+  margin-block-start: 36px;
+}
+
+// The collage sits outside `.container`: it is the 1324 px wide column
+// (reference/screens/facility@1440.png), not the 1100 px content column.
+.s-facility__collage {
+  position: relative;
+  display: none;
+  max-inline-size: 1324px;
+  margin-inline: auto;
+  margin-block-start: 60px;
+  aspect-ratio: 1324 / 599;
+
+  @media (min-width: 768px) {
+    display: block;
+  }
+}
+
+.s-facility__collage-slot {
+  position: absolute;
+  inset-inline-start: var(--slot-x);
+  inset-block-start: var(--slot-y);
+  inline-size: var(--slot-width);
+  block-size: var(--slot-height);
+  overflow: hidden;
+
+  .c-picture {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+}
+
+// Below `md` the collage is the `Carousel` variant `mobile-only`; the track
+// bleeds to the right edge so the next 333 px slide peeks
+// (reference/screens/facility@375.png).
+.s-facility__carousel {
+  margin-block-start: 48px;
+
+  @media (min-width: 768px) {
+    display: none;
+  }
+
+  .c-carousel__track {
+    padding-inline-start: var(--gutter);
+  }
+
+  .c-carousel__controls {
+    padding-inline: var(--gutter);
+  }
+}
+
+.s-facility__slide {
+  inline-size: 333px;
+  block-size: 333px;
+  overflow: hidden;
+
+  .c-picture {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+}
+
+// §Layout: the centred button. Below `md` the carousel controls sit between
+// the slides and the button (reference/screens/facility@375.png).
+.s-facility__cta {
+  display: flex;
+  justify-content: center;
+  margin-block-start: 12px;
+
+  @media (min-width: 768px) {
+    margin-block-start: 36px;
+  }
+}

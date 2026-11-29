@@ -73,6 +73,7 @@ export const aposOptions = {
     // Section widgets (reference/spec/03-backend.md §6). Each renders one
     // `<section class="s-<name>">` of the one-page home page.
     'hero-widget': {},
+    'feature-section-widget': {},
     // CLI tasks that build the demo content (`site:seed`, `site:reset`).
     site: {}
   }

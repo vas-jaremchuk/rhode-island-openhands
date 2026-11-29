@@ -9,6 +9,7 @@ export default {
         options: {
           widgets: {
             hero: {},
+            'feature-section': {},
             '@apostrophecms/layout': {},
             '@apostrophecms/rich-text': {},
             '@apostrophecms/image': {},
