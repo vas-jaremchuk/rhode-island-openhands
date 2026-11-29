@@ -76,6 +76,7 @@ export const aposOptions = {
     'feature-section-widget': {},
     'impact-widget': {},
     'community-feed-widget': {},
+    'news-feed-widget': {},
     // CLI tasks that build the demo content (`site:seed`, `site:reset`).
     site: {}
   }

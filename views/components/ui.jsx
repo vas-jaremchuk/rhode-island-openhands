@@ -81,12 +81,24 @@ export function Button({
 }
 
 // §Components: the "READ MORE" link under a card. Renders nothing without a
-// URL and label.
-export function LinkMore({ url, label }) {
+// URL and label. `newTab` is the piece's own field on the news cards
+// (reference/spec/03-backend.md §5).
+export function LinkMore({
+  url, label, newTab = false
+}) {
   if (!url || !label) {
     return null;
   }
-  return <a className='c-link-more' href={url}>{label}</a>;
+  return (
+    <a
+      className='c-link-more'
+      href={url}
+      target={newTab ? '_blank' : undefined}
+      rel={newTab ? 'noopener noreferrer' : undefined}
+    >
+      {label}
+    </a>
+  );
 }
 
 // §Components `video-embed` and §Layout (video 1100 × 619 at the desktop

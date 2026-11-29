@@ -12,6 +12,7 @@ export default {
             'feature-section': {},
             impact: {},
             'community-feed': {},
+            'news-feed': {},
             '@apostrophecms/layout': {},
             '@apostrophecms/rich-text': {},
             '@apostrophecms/image': {},

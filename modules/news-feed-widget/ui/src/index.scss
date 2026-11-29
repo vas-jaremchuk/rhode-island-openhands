@@ -1,0 +1,126 @@
+// News & Events — reference/spec/02-design-system.md §Components `news-card`
+// and §Layout, node map row 6, reference/spec/04-frontend.md §Section layouts
+// (News) and reference/screens/news@1440.png / @375.png. Tokens only.
+//
+// The widget bundle is built on its own, so it cannot reach the asset bundle's
+// `mq()` mixin; `1200px` is `$bp-lg` / `--bp-lg`
+// (reference/spec/02-design-system.md §Layout).
+
+.s-news {
+  background: var(--c-white);
+  // The mobile track bleeds to the viewport edge; clip it at the section so a
+  // classic scrollbar cannot add a horizontal scrollbar to the page.
+  overflow-x: clip;
+  // §Typography `title-xl`: News tracking is 8.68 px at the 62 px desktop title
+  // (Q-4 keeps the per-section value); 8.68 / 62 = 0.14em, so it scales with
+  // the 38 px mobile title too.
+  --title-tracking: 0.14em;
+}
+
+// reference/screens/news@375.png: 28 px between the heading block and the
+// first card.
+.s-news .c-carousel {
+  margin-block-start: 28px;
+}
+
+// The track bleeds past the container's inline-end padding so the next card
+// peeks at the viewport edge (reference/screens/news@375.png).
+.s-news .c-carousel--mobile-only .c-carousel__track {
+  margin-inline-end: calc(-1 * var(--gutter));
+}
+
+// §Components `news-card` mobile: w 333, padding 29 30, 2 px --c-yellow left
+// border, bg --c-surface.
+.s-news__card {
+  display: flex;
+  flex-direction: column;
+  inline-size: 333px;
+  padding: 29px 30px;
+  border-inline-start: 2px solid var(--c-yellow);
+  background: var(--c-surface);
+}
+
+// §Components `news-card`: 28 px icon + date (`meta`, --c-blue-mid).
+.s-news__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: var(--c-blue-mid);
+
+  .c-icon {
+    inline-size: 28px;
+    block-size: 28px;
+  }
+}
+
+// reference/screens/news@1440.png: 16 px between the meta row and the title.
+.s-news__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin: 16px 0 0;
+  color: var(--c-blue);
+}
+
+// §Components `news-card`: the excerpt is `body`, clamped to 3 lines.
+.s-news__excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  // reference/screens/news@1440.png: 12 px between the title and the excerpt.
+  margin: 12px 0 0;
+  color: var(--c-text);
+}
+
+// §Components `news-card` mobile: gap 48 before READ MORE. The auto margin
+// keeps the link at the card's bottom when a title wraps to fewer lines.
+.s-news__more {
+  display: flex;
+  margin-block-start: auto;
+  padding-block-start: 48px;
+}
+
+// reference/screens/news@375.png: the controls sit between the cards and the
+// button (12 px).
+.s-news__cta {
+  display: flex;
+  justify-content: center;
+  margin-block-start: 12px;
+}
+
+@media (min-width: 1200px) {
+  // reference/screens/news@1440.png: 20 px between the heading block and the
+  // card row (y = 233 with the shared heading's line boxes).
+  .s-news .c-carousel {
+    margin-block-start: 20px;
+  }
+
+  // §Components `news-card` desktop: w 422, padding 42 42 29. The card fills
+  // its grid column, so between `lg` and the 1440 design it narrows with the
+  // container instead of overflowing the 1fr track.
+  .s-news__card {
+    inline-size: 422px;
+    max-inline-size: 100%;
+    padding: 42px 42px 29px;
+  }
+
+  // §Components `news-card` desktop: gap 60 before READ MORE.
+  .s-news__more {
+    padding-block-start: 60px;
+  }
+
+  // The wide container is 1326 px: three 422 px cards with 30 px between them
+  // (reference/screens/news@1440.png). From `lg` the carousel is a plain grid.
+  .s-news .c-carousel--mobile-only .c-carousel__track {
+    gap: 30px;
+    margin-inline-end: 0;
+  }
+
+  // reference/screens/news@1440.png: 36 px between the card row and the button.
+  .s-news__cta {
+    margin-block-start: 36px;
+  }
+}
