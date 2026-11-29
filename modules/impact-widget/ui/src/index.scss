@@ -1,0 +1,137 @@
+// Impact — reference/spec/02-design-system.md node map row 3,
+// §Components `stat` and reference/spec/04-frontend.md §Section layouts
+// (Impact). Tokens only: colours and the gradient come from `--c-*` / `--g-*`
+// (scripts/check-tokens.mjs).
+//
+// The widget bundle is built on its own, so it cannot reach the `mq()` mixin in
+// the asset bundle; `1200px` is `$bp-lg` / `--bp-lg` (reference/spec/
+// 02-design-system.md §Layout).
+
+.s-impact {
+  position: relative;
+  overflow: hidden;
+  // Fallback while a new widget is empty and before the photo paints.
+  background: var(--c-blue);
+  color: var(--c-white);
+}
+
+// Node map row 3: the photo fills the frame and the brand gradient covers it at
+// 70% opacity. The fixture is the bright bridge sky; at 70% the worst rendered
+// pixel behind the lead measured 2.8:1 against white, below the 4.5:1 body-text
+// minimum (reference/spec/02-design-system.md §Colour tokens note). Darkening
+// the photo keeps the gradient as designed and brings every text area over
+// 4.5:1 (the lead measures about 4.7:1 at 375 px and 5.1:1 at 1440 px).
+.s-impact__media {
+  position: absolute;
+  inset: 0;
+  filter: brightness(.55);
+
+  .c-picture {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+}
+
+.s-impact__gradient {
+  position: absolute;
+  inset: 0;
+  background: var(--g-brand);
+  opacity: .7;
+  pointer-events: none;
+}
+
+.s-impact__content {
+  position: relative;
+  z-index: 1;
+}
+
+// §Layout: heading → lead 20 / 24. The lead spans 832 px of the 1100 column in
+// reference/screens/impact@1440.png, so it uses the design's 874 px text column
+// (the About body width).
+.s-impact__lead {
+  max-inline-size: 874px;
+  margin-inline: auto;
+  margin-block-start: 20px;
+  color: var(--c-white);
+  text-align: center;
+
+  @media (min-width: 768px) {
+    margin-block-start: 24px;
+  }
+}
+
+// §Layout: lead → video 36.
+.s-impact__video {
+  margin-block-start: 36px;
+}
+
+// §Components `stat`: mobile is one 309 px column per stat with a 24 px gap,
+// a 282 px rule and a 226 px label. The desktop row is the four 196 px columns
+// across the 1100 px container (the rule is the full 196 px).
+.s-impact__stats {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin: 48px 0 0;
+  padding: 0;
+}
+
+.s-impact__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  inline-size: 309px;
+  text-align: center;
+
+  // The 2 px --c-yellow rule is decorative (reference/spec/02-design-system.md
+  // §Colour tokens), so it is a pseudo-element, not part of the list content.
+  // `order` puts the value first visually while the label stays the `<dt>`.
+  &::after {
+    content: '';
+    order: 2;
+    inline-size: 282px;
+    block-size: 2px;
+    margin-block: 10px 12px;
+    background: var(--c-yellow);
+  }
+}
+
+.s-impact__stat-value {
+  order: 1;
+  margin: 0;
+  color: var(--c-white);
+}
+
+.s-impact__stat-label {
+  order: 3;
+  max-inline-size: 226px;
+  margin: 0;
+  color: var(--c-white);
+}
+
+@media (min-width: 1200px) {
+  .s-impact__stats {
+    display: grid;
+    grid-template-columns: repeat(4, 196px);
+    justify-content: space-between;
+    align-items: start;
+    gap: 0;
+    margin-block-start: 56px;
+  }
+
+  .s-impact__stat {
+    inline-size: 196px;
+    align-items: flex-start;
+    text-align: start;
+
+    &::after {
+      inline-size: 196px;
+    }
+  }
+
+  .s-impact__stat-label {
+    max-inline-size: none;
+  }
+}

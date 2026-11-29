@@ -10,6 +10,7 @@ export default {
           widgets: {
             hero: {},
             'feature-section': {},
+            impact: {},
             '@apostrophecms/layout': {},
             '@apostrophecms/rich-text': {},
             '@apostrophecms/image': {},

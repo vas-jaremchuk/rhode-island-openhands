@@ -74,6 +74,7 @@ export const aposOptions = {
     // `<section class="s-<name>">` of the one-page home page.
     'hero-widget': {},
     'feature-section-widget': {},
+    'impact-widget': {},
     // CLI tasks that build the demo content (`site:seed`, `site:reset`).
     site: {}
   }

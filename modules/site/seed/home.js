@@ -46,5 +46,37 @@ export default [
       ],
       'video._poster': 'Facility video poster'
     }
+  },
+  {
+    type: 'impact',
+    eyebrow: 'How we\'re',
+    title: 'Making a difference',
+    lead: 'New England is our home, and our investment in Smithfield strengthens our ties to the region. We\'re driving economic growth, fostering collaboration, and creating exciting career opportunities in biotech, biomanufacturing, and research.',
+    video: {
+      media: 'https://www.youtube.com/watch?v=YqP8s2M4xig',
+      title: 'Making a difference in Rhode Island'
+    },
+    stats: [
+      {
+        value: '$59M',
+        label: 'in annual statewide economic output'
+      },
+      {
+        value: '$30M',
+        label: 'increase in Rhode Island\'s annual GDP'
+      },
+      {
+        value: '$642K',
+        label: 'annual boost in state tax revenue'
+      },
+      {
+        value: '391',
+        label: 'job-years created in construction & related industries'
+      }
+    ],
+    images: {
+      _background: 'Impact background',
+      'video._poster': 'Impact video poster'
+    }
   }
 ];
