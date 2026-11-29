@@ -11,6 +11,7 @@ export default {
             hero: {},
             'feature-section': {},
             impact: {},
+            'community-feed': {},
             '@apostrophecms/layout': {},
             '@apostrophecms/rich-text': {},
             '@apostrophecms/image': {},

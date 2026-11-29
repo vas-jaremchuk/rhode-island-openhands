@@ -78,5 +78,16 @@ export default [
       _background: 'Impact background',
       'video._poster': 'Impact video poster'
     }
+  },
+  {
+    type: 'community-feed',
+    eyebrow: 'From our',
+    title: 'Community',
+    // The Figma heading is left aligned; `sectionHeading()` defaults to centre.
+    align: 'left',
+    // The three seeded posts are the newest published ones, so `latest` shows
+    // them in Figma order without pinning their ids.
+    mode: 'latest',
+    limit: 6
   }
 ];

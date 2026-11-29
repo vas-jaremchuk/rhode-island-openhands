@@ -1,0 +1,239 @@
+// From our community — reference/spec/02-design-system.md §Components
+// `post-card` and `carousel-controls`, node map row 4, and
+// reference/spec/04-frontend.md §Section layouts (Community). Tokens only:
+// colours come from `--c-*` (scripts/check-tokens.mjs).
+//
+// The widget bundle is built on its own, so it cannot reach the asset bundle's
+// `mq()` mixin; `1200px` is `$bp-lg` / `--bp-lg`
+// (reference/spec/02-design-system.md §Layout).
+
+.s-community {
+  background: var(--c-white);
+  // The track's negative inline-end margin runs to the viewport edge. Clip it
+  // at the section so a classic scrollbar, which narrows the layout viewport,
+  // cannot add a horizontal scrollbar to the page.
+  overflow-x: clip;
+  // §Typography `title-l`: Community tracking is 5.06 px at the 46 px desktop
+  // title (Q-4 keeps the per-section value); 5.06 / 46 = 0.11em, so it scales
+  // with the 38 px mobile title too.
+  --title-tracking: 0.11em;
+}
+
+// Below `lg` the mobile render centres the heading above the cards
+// (reference/screens/community@375.png); the desktop keeps the section's
+// left-aligned heading at the container edge.
+.s-community__layout {
+  display: flex;
+  flex-direction: column;
+  // reference/screens/community@375.png: 32 px between the heading block and
+  // the first card.
+  gap: 32px;
+}
+
+.s-community__layout > .c-section-heading--left {
+  align-items: center;
+  text-align: center;
+}
+
+// §Components `post-card` mobile: 333 × 580, image 333² on top, content
+// padding 24, gap 24, avatar 48. The title is the `body` style here.
+.s-community__card {
+  display: flex;
+  flex-direction: column;
+  inline-size: 333px;
+  block-size: 580px;
+  overflow: hidden;
+  background: var(--c-surface);
+}
+
+.s-community__media {
+  flex: none;
+  inline-size: 333px;
+  block-size: 333px;
+  overflow: hidden;
+  background: var(--c-surface);
+
+  // §Components `post-card`: the image multiplies into the surface colour. The
+  // portraits and the Governor photo put the subject at the top, so a square
+  // crop anchors there rather than to the middle (community@1440.png).
+  .c-picture {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: top;
+    mix-blend-mode: multiply;
+  }
+}
+
+.s-community__content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 24px;
+  min-block-size: 0;
+  padding: 24px;
+  overflow: hidden;
+}
+
+.s-community__head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+}
+
+.s-community__avatar {
+  flex: none;
+  inline-size: 48px;
+  block-size: 48px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--c-white);
+
+  .c-picture {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+}
+
+.s-community__byline {
+  display: flex;
+  flex-direction: column;
+}
+
+.s-community__author {
+  margin: 0;
+  color: var(--c-blue);
+}
+
+.s-community__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--c-text);
+
+  .c-icon {
+    inline-size: 1em;
+    block-size: 1em;
+  }
+}
+
+.s-community__title {
+  display: -webkit-box;
+  flex: none;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin: 0;
+  color: var(--c-blue);
+}
+
+.s-community__title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+// §Components `post-card` mobile shows the title only; the excerpt is a
+// desktop element (reference/screens/community@375.png).
+.s-community__excerpt {
+  display: none;
+  flex: none;
+  margin: 0;
+  color: var(--c-text);
+}
+
+.s-community__more {
+  // A flex container so the link's own 18 px line box sets the row height; the
+  // card's content height is the exact sum from §Components.
+  display: flex;
+  flex: none;
+  margin-block-start: auto;
+}
+
+// The shared carousel track lives inside `.container`; the negative inline-end
+// margin lets the next card peek past the container and the viewport gutter
+// (reference/screens/community@375.png).
+.s-community .c-carousel__track {
+  margin-inline-end: calc(-1 * var(--gutter));
+}
+
+@media (min-width: 1200px) {
+  // §Section layouts (Community): heading left, controls top right, then the
+  // card track. `display: contents` lifts the shared carousel's controls and
+  // track into this grid so the heading and the 60 × 60 buttons share a row.
+  .s-community__layout {
+    display: grid;
+    grid-template-areas:
+      'heading controls'
+      'track track';
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    column-gap: 24px;
+    // reference/screens/community@1440.png: 24 px between the heading row
+    // (110 px tall) and the card, whose top edge is at y = 230.
+    row-gap: 24px;
+  }
+
+  .s-community__layout > .c-section-heading {
+    grid-area: heading;
+  }
+
+  .s-community__layout > .c-section-heading--left {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .s-community__layout > .c-carousel {
+    display: contents;
+  }
+
+  .s-community__layout .c-carousel__controls {
+    grid-area: controls;
+    align-self: center;
+    margin: 0;
+  }
+
+  .s-community__layout .c-carousel__track {
+    grid-area: track;
+    // reference/screens/community@1440.png: the next card starts 30 px after
+    // the first (card 1101 wide from x = 170, second image at x = 1300).
+    gap: 30px;
+    margin-inline-end: calc(-1 * (100vw - var(--container)) / 2);
+  }
+
+  // §Components `post-card` desktop: 1101 × 494, image 494² left, content
+  // padding 36 42, avatar 60.
+  .s-community__card {
+    flex-direction: row;
+    inline-size: 1101px;
+    block-size: 494px;
+  }
+
+  .s-community__media {
+    inline-size: 494px;
+    block-size: 494px;
+  }
+
+  .s-community__content {
+    padding: 36px 42px;
+  }
+
+  .s-community__avatar {
+    inline-size: 60px;
+    block-size: 60px;
+  }
+
+  .s-community__title {
+    -webkit-line-clamp: 4;
+  }
+
+  // §Components `post-card`: the excerpt is `body-l`, clamped to three lines.
+  .s-community__excerpt {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+}

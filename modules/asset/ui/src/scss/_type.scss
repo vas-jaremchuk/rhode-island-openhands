@@ -141,6 +141,20 @@ $_scale: (
     size: (18, 32),
     line: (28, 38)
   ),
+  // §Typography `post-author`: the name above the posted date on a post card.
+  post-author: (
+    family: body,
+    weight: 700,
+    size: (20, 24),
+    line: (20, 32)
+  ),
+  // §Typography `meta-post`: the relative date and network beside it.
+  meta-post: (
+    family: body,
+    weight: 400,
+    size: (18, 18),
+    line: (18, 32)
+  ),
   stat: (
     family: display,
     weight: 400,
