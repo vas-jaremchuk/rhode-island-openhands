@@ -14,6 +14,7 @@ import globalSettings from './seed/global.js';
 import news from './seed/news.js';
 import community from './seed/community.js';
 import partners from './seed/partners.js';
+import homeSections from './seed/home.js';
 
 const IMAGE_DIR = 'fixtures/images';
 const DB_FILE_SUFFIXES = [ '', '-wal', '-shm' ];
@@ -57,7 +58,8 @@ export default {
         await self.seedCommunity(req);
         await self.seedPartners(req);
         await self.ensureHomePage(req);
-        self.apos.util.log('site:seed: admin, images, Global settings, news items, community posts, college partners and home page are in place');
+        await self.seedHome(req);
+        self.apos.util.log('site:seed: admin, images, Global settings, news items, community posts, college partners and the home page sections are in place');
       },
 
       async ensureAdmin(req) {
@@ -264,6 +266,67 @@ export default {
           throw new Error('site:seed: could not create or publish the home page');
         }
         return home;
+      },
+
+      // Adds the home page section widgets of `seed/home.js` to the `main` area
+      // in Figma order. The widget type is the idempotency key, so a second run
+      // adds nothing and an editor's copy, order and extra widgets survive.
+      // Pages are draft/published, so the area is written on the draft and then
+      // published — what anonymous visitors see.
+      async seedHome(req) {
+        const draftReq = self.apos.task.getReq({ mode: 'draft' });
+        const draft = await self.apos.page.find(draftReq, { slug: '/' }).toObject();
+        if (!draft) {
+          throw new Error('site:seed: the draft home page is missing');
+        }
+        const area = draft.main || {
+          metaType: 'area',
+          items: []
+        };
+        const items = [ ...(area.items || []) ];
+        let changed = false;
+        for (const entry of homeSections) {
+          if (items.some((item) => item.type === entry.type)) {
+            continue;
+          }
+          items.push(await self.homeWidget(draftReq, entry));
+          changed = true;
+        }
+        if (!changed) {
+          return draft;
+        }
+        const updated = await self.apos.page.update(draftReq, {
+          ...draft,
+          main: {
+            ...area,
+            items
+          }
+        });
+        return self.apos.page.publish(draftReq, updated);
+      },
+
+      // One area item from a `seed/home.js` entry. Relationship fields are
+      // stored as the related piece's `_id`, looked up by the media-library
+      // title the seed imported it under.
+      async homeWidget(req, {
+        type,
+        images = {},
+        ...fields
+      }) {
+        const widget = {
+          _id: self.apos.util.generateId(),
+          metaType: 'widget',
+          type,
+          ...fields
+        };
+        for (const [ name, title ] of Object.entries(images)) {
+          const image = await self.findImageByTitle(req, title);
+          if (!image) {
+            throw new Error(`site:seed: the image "${title}" for the ${type} widget is missing`);
+          }
+          widget[name] = [ image._id ];
+        }
+        return widget;
       },
 
       async reset() {
