@@ -11,6 +11,7 @@ import { expect, test } from '@playwright/test';
 const PLAYER = new URL('../../modules/asset/ui/src/js/video-embed.js', import.meta.url);
 const VIDEO_URL = 'https://www.youtube.com/watch?v=YqP8s2M4xig';
 const DESKTOP = 1200;
+const root = (page) => page.locator('#video-fixture');
 
 // Every host the acceptance criterion names, plus `player.vimeo.com`.
 const THIRD_PARTY = /^https:\/\/(?:[a-z0-9-]+\.)*(?:youtube\.com|youtube-nocookie\.com|ytimg\.com|vimeo\.com)\//i;
@@ -48,6 +49,9 @@ async function install(page, markup, { twice = false } = {}) {
 
     const container = document.createElement('div');
     container.className = 'container';
+    // The page now also renders the Facility video; scope every lookup to this
+    // injected fixture so the component test sees only its own markup.
+    container.id = 'video-fixture';
     container.innerHTML = markup;
     document.body.append(container);
 
@@ -87,11 +91,11 @@ test.describe('video embed', () => {
     await install(page, embed());
 
     expect(requests).toEqual([]);
-    await expect(page.locator('[data-video-embed] iframe')).toHaveCount(0);
+    await expect(root(page).locator('[data-video-embed] iframe')).toHaveCount(0);
 
-    await page.locator('.c-video-embed__play').click();
+    await root(page).locator('.c-video-embed__play').click();
     await expect.poll(() => requests.length).toBeGreaterThan(0);
-    await expect(page.locator('[data-video-embed] iframe')).toHaveCount(1);
+    await expect(root(page).locator('[data-video-embed] iframe')).toHaveCount(1);
   });
 
   test('removes the button and starts a no-cookie YouTube iframe on Enter', async ({ page }) => {
@@ -99,10 +103,10 @@ test.describe('video embed', () => {
     await page.goto('/');
     await install(page, embed());
 
-    await page.locator('.c-video-embed__play').focus();
+    await root(page).locator('.c-video-embed__play').focus();
     await page.keyboard.press('Enter');
 
-    const iframe = page.locator('[data-video-embed] iframe');
+    const iframe = root(page).locator('[data-video-embed] iframe');
     await expect(iframe).toHaveCount(1);
     await expect(iframe).toHaveAttribute(
       'src',
@@ -110,7 +114,7 @@ test.describe('video embed', () => {
     );
     await expect(iframe).toHaveAttribute('title', 'Tour our facility');
     await expect(iframe).toHaveAttribute('allow', 'autoplay; fullscreen; picture-in-picture');
-    await expect(page.locator('.c-video-embed__play')).toHaveCount(0);
+    await expect(root(page).locator('.c-video-embed__play')).toHaveCount(0);
     await expect.poll(() => page.evaluate(() => document.activeElement?.tagName)).toBe('IFRAME');
     await expect.poll(() => requests.length).toBe(1);
   });
@@ -120,8 +124,8 @@ test.describe('video embed', () => {
     await page.goto('/');
     await install(page, embed({ url: 'https://vimeo.com/123456789' }));
 
-    await page.locator('.c-video-embed__play').click();
-    await expect(page.locator('[data-video-embed] iframe')).toHaveAttribute(
+    await root(page).locator('.c-video-embed__play').click();
+    await expect(root(page).locator('[data-video-embed] iframe')).toHaveAttribute(
       'src',
       'https://player.vimeo.com/video/123456789?autoplay=1&dnt=1'
     );
@@ -132,8 +136,8 @@ test.describe('video embed', () => {
     await page.goto('/');
     await install(page, embed({ url: 'https://youtu.be/YqP8s2M4xig' }));
 
-    await page.locator('.c-video-embed__play').click();
-    await expect(page.locator('[data-video-embed] iframe')).toHaveAttribute(
+    await root(page).locator('.c-video-embed__play').click();
+    await expect(root(page).locator('[data-video-embed] iframe')).toHaveAttribute(
       'src',
       'https://www.youtube-nocookie.com/embed/YqP8s2M4xig?autoplay=1&rel=0'
     );
@@ -144,25 +148,25 @@ test.describe('video embed', () => {
     await page.goto('/');
     await install(page, embed(), { twice: true });
 
-    await page.locator('.c-video-embed__play').click();
-    await expect(page.locator('[data-video-embed] iframe')).toHaveCount(1);
+    await root(page).locator('.c-video-embed__play').click();
+    await expect(root(page).locator('[data-video-embed] iframe')).toHaveCount(1);
   });
 
   test('falls back to a link when the provider is unknown', async ({ page }) => {
     await page.goto('/');
     await install(page, embed({ url: 'https://example.com/videos/1' }));
 
-    const link = page.locator('.c-video-embed__play');
+    const link = root(page).locator('.c-video-embed__play');
     await expect(link).toHaveAttribute('href', 'https://example.com/videos/1');
-    await expect(page.locator('[data-video-embed] button')).toHaveCount(0);
+    await expect(root(page).locator('[data-video-embed] button')).toHaveCount(0);
   });
 
   test('sizes the poster 16:9 and centres the play button', async ({ page }) => {
     await page.goto('/');
     await install(page, embed());
 
-    const poster = await page.locator('[data-video-embed]').boundingBox();
-    const play = await page.locator('.c-video-embed__play').boundingBox();
+    const poster = await root(page).locator('[data-video-embed]').boundingBox();
+    const play = await root(page).locator('.c-video-embed__play').boundingBox();
     const width = page.viewportSize().width;
 
     expect(poster.width / poster.height).toBeCloseTo(16 / 9, 2);

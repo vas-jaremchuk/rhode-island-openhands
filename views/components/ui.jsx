@@ -31,7 +31,7 @@ export function Icon({
 // centred or left, blue or white. `level` is the schema's `headingLevel`
 // (h2 by default; h3 inside another section).
 export function SectionHeading({
-  eyebrow, title, level = 'h2', align = 'center', tone = 'blue'
+  eyebrow, title, level = 'h2', align = 'center', tone = 'blue', id
 }) {
   if (!eyebrow && !title) {
     return null;
@@ -42,7 +42,7 @@ export function SectionHeading({
   const alignClass = align === 'left' ? 'left' : 'center';
   const toneClass = tone === 'white' ? 'white' : 'blue';
   return (
-    <Heading className={`c-section-heading c-section-heading--${alignClass} c-section-heading--${toneClass}`}>
+    <Heading id={id} className={`c-section-heading c-section-heading--${alignClass} c-section-heading--${toneClass}`}>
       {eyebrow && <span className='c-section-heading__eyebrow t-eyebrow'>{eyebrow}</span>}
       {title && <span className='c-section-heading__title t-title-xl'>{title}</span>}
     </Heading>
@@ -93,7 +93,7 @@ export function LinkMore({ url, label }) {
 // provider id from it on click, so the page loads nothing from YouTube or Vimeo
 // until then (Q-12). The button's name doubles as the iframe's `title`.
 export function VideoEmbed({
-  apos, video
+  apos, video, priority = false
 }) {
   const url = video?.media?.url?.trim();
   const poster = video?._poster?.[0];
@@ -113,6 +113,7 @@ export function VideoEmbed({
         apos={apos}
         image={poster}
         sizes='(min-width: 1200px) 1100px, calc(100vw - 28px)'
+        priority={priority}
       />
       <button className='c-video-embed__play' type='button' aria-label={label}>
         {/* The play-72/play-60 fixtures as one scalable glyph; the button's

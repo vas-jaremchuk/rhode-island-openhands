@@ -307,7 +307,9 @@ export default {
 
       // One area item from a `seed/home.js` entry. Relationship fields are
       // stored as the related piece's `_id`, looked up by the media-library
-      // title the seed imported it under.
+      // title the seed imported it under. An entry may name several images
+      // (the Facility collage) and may target an image inside an object field
+      // with a dot path (`video._poster`).
       async homeWidget(req, {
         type,
         images = {},
@@ -319,13 +321,32 @@ export default {
           type,
           ...fields
         };
-        for (const [ name, title ] of Object.entries(images)) {
-          const image = await self.findImageByTitle(req, title);
-          if (!image) {
-            throw new Error(`site:seed: the image "${title}" for the ${type} widget is missing`);
+        for (const [ name, titles ] of Object.entries(images)) {
+          const list = Array.isArray(titles) ? titles : [ titles ];
+          const relations = [];
+          for (const title of list) {
+            const image = await self.findImageByTitle(req, title);
+            if (!image) {
+              throw new Error(`site:seed: the image "${title}" for the ${type} widget is missing`);
+            }
+            // The relationship converter accepts documents, not bare id
+            // strings, as form input.
+            relations.push({ _id: image._id });
           }
-          widget[name] = [ image._id ];
+          const path = name.split('.');
+          const key = path.pop();
+          let target = widget;
+          for (const part of path) {
+            target[part] = target[part] || {};
+            target = target[part];
+          }
+          target[key] = relations;
         }
+        // `page.update` does not run the schema converters, so convert the
+        // widget here the way the editor's save would: oEmbed strings become
+        // `{ url }` objects and relationships become joined docs.
+        const manager = self.apos.area.getWidgetManager(type);
+        await self.apos.schema.convert(req, manager.schema, widget, widget);
         return widget;
       },
 

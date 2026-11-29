@@ -11,6 +11,7 @@ import { checkA11y } from './helpers.mjs';
 
 const PLAYER = new URL('../../modules/asset/ui/src/js/carousel.js', import.meta.url);
 const DESKTOP = 1200;
+const root = (page) => page.locator('#carousel-fixture');
 
 // Mirrors `Carousel` in `views/components/ui.jsx`. The slide widths are the
 // test's own (half the track, so three slides are one and a half tracks);
@@ -55,6 +56,9 @@ async function install(page, markup, { twice = false } = {}) {
 
     const container = document.createElement('div');
     container.className = 'container';
+    // The page now also renders the Facility carousel; scope every lookup to
+    // this injected fixture so the component test sees only its own markup.
+    container.id = 'carousel-fixture';
     // The component builds this URL with `apos.asset.url`; the page knows the
     // asset base for the build under test.
     container.innerHTML = markup.replaceAll(
@@ -87,10 +91,10 @@ test.describe('carousel', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await install(page, fixture());
 
-    const track = page.locator('[data-carousel-track]');
-    const previous = page.locator('[data-carousel-prev]');
-    const next = page.locator('[data-carousel-next]');
-    const third = page.locator('[data-carousel-slide]').nth(2);
+    const track = root(page).locator('[data-carousel-track]');
+    const previous = root(page).locator('[data-carousel-prev]');
+    const next = root(page).locator('[data-carousel-next]');
+    const third = root(page).locator('[data-carousel-slide]').nth(2);
 
     await expect(previous).toBeDisabled();
     await expect(next).toBeEnabled();
@@ -117,9 +121,9 @@ test.describe('carousel', () => {
     await install(page, fixture());
 
     const read = () => page.evaluate(() => {
-      const track = document.querySelector('[data-carousel-track]');
-      const progress = document.querySelector('.c-carousel__progress');
-      const thumb = document.querySelector('[data-carousel-progress]');
+      const track = document.querySelector('#carousel-fixture [data-carousel-track]');
+      const progress = document.querySelector('#carousel-fixture .c-carousel__progress');
+      const thumb = document.querySelector('#carousel-fixture [data-carousel-progress]');
       const progressBox = progress.getBoundingClientRect();
       const thumbBox = thumb.getBoundingClientRect();
       return {
@@ -131,7 +135,7 @@ test.describe('carousel', () => {
       };
     });
 
-    const progress = page.locator('.c-carousel__progress');
+    const progress = root(page).locator('.c-carousel__progress');
     if (page.viewportSize().width >= DESKTOP) {
       // §Components: the progress bar is the mobile control only.
       await expect(progress).toBeHidden();
@@ -145,8 +149,8 @@ test.describe('carousel', () => {
     expect(start.thumbWidth).toBeCloseTo(start.progressWidth * visibleShare, 0);
     expect(start.thumbLeft).toBeLessThanOrEqual(1);
 
-    await page.locator('[data-carousel-next]').click();
-    await page.locator('[data-carousel-next]').click();
+    await root(page).locator('[data-carousel-next]').click();
+    await root(page).locator('[data-carousel-next]').click();
 
     // The thumb follows on the next animation frame, so poll the final state.
     await expect.poll(async () => Math.round((await read()).thumbLeft))
@@ -163,12 +167,12 @@ test.describe('carousel', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await install(page, fixture(), { twice: true });
 
-    await page.locator('[data-carousel-next]').click();
+    await root(page).locator('[data-carousel-next]').click();
 
     // One slide per activation: a duplicated listener would jump two. Offsets
     // are measured the way the module measures them, inside the track.
     const state = await page.evaluate(() => {
-      const track = document.querySelector('[data-carousel-track]');
+      const track = document.querySelector('#carousel-fixture [data-carousel-track]');
       const trackLeft = track.getBoundingClientRect().left;
       const offsets = [ ...track.querySelectorAll('[data-carousel-slide]') ]
         .map((slide) => slide.getBoundingClientRect().left - trackLeft);
@@ -189,8 +193,8 @@ test.describe('carousel', () => {
     await page.goto('/');
     await install(page, fixture({ variant: 'mobile-only' }));
 
-    const controls = page.locator('.c-carousel__controls');
-    const track = page.locator('[data-carousel-track]');
+    const controls = root(page).locator('.c-carousel__controls');
+    const track = root(page).locator('[data-carousel-track]');
     const display = () => track.evaluate((el) => getComputedStyle(el).display);
 
     if (page.viewportSize().width >= DESKTOP) {
@@ -206,9 +210,9 @@ test.describe('carousel', () => {
     await page.goto('/');
     await install(page, fixture());
 
-    const progress = page.locator('.c-carousel__progress');
-    const thumb = page.locator('[data-carousel-progress]');
-    const button = page.locator('.c-carousel__button').first();
+    const progress = root(page).locator('.c-carousel__progress');
+    const thumb = root(page).locator('[data-carousel-progress]');
+    const button = root(page).locator('.c-carousel__button').first();
 
     if (page.viewportSize().width >= DESKTOP) {
       // §Components `carousel-controls` desktop: 60 × 60 --c-surface squares.
@@ -232,9 +236,9 @@ test.describe('carousel', () => {
     await page.goto('/');
     await install(page, fixture());
 
-    await checkA11y(page, '[data-carousel]');
-    await expect(page.getByRole('button', { name: 'Previous slide' })).toHaveCount(1);
-    await expect(page.getByRole('button', { name: 'Next slide' })).toHaveCount(1);
+    await checkA11y(page, '#carousel-fixture [data-carousel]');
+    await expect(root(page).getByRole('button', { name: 'Previous slide' })).toHaveCount(1);
+    await expect(root(page).getByRole('button', { name: 'Next slide' })).toHaveCount(1);
   });
 
   test('keeps every slide reachable with JavaScript disabled', async ({
@@ -265,13 +269,13 @@ test.describe('carousel', () => {
     try {
       await scriptless.setContent(
         `<!doctype html><html lang="en"><head><style>${css}</style></head>` +
-        `<body><div class="container">${fixture().replaceAll('__SPRITE__', sprite)}</div></body></html>`
+        `<body><div class="container" id="carousel-fixture">${fixture().replaceAll('__SPRITE__', sprite)}</div></body></html>`
       );
 
       const track = scriptless.locator('[data-carousel-track]');
       const third = scriptless.locator('[data-carousel-slide]').nth(2);
       const metrics = await scriptless.evaluate(() => {
-        const element = document.querySelector('[data-carousel-track]');
+        const element = document.querySelector('#carousel-fixture [data-carousel-track]');
         return {
           clientWidth: element.clientWidth,
           scrollWidth: element.scrollWidth,
@@ -288,7 +292,7 @@ test.describe('carousel', () => {
 
       // No player ran: scrolling the track itself is all that is needed.
       await scriptless.evaluate(() => {
-        const element = document.querySelector('[data-carousel-track]');
+        const element = document.querySelector('#carousel-fixture [data-carousel-track]');
         element.scrollLeft = element.scrollWidth;
       });
       const after = await third.boundingBox();
