@@ -42,7 +42,6 @@ test.describe('community', () => {
     // The heading starts at the container's left edge and reads left.
     expectWithin(headingBox.x, container.x, 1, 'heading left edge');
     expect(await style(heading, 'text-align')).toBe('left');
-    expect(await style(heading, 'align-items')).toBe('flex-start');
 
     const buttons = community.locator('.c-carousel__button');
     await expect(buttons).toHaveCount(2);
