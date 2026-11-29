@@ -124,5 +124,21 @@ export default [
     images: {
       'video._poster': 'Education video poster'
     }
+  },
+  {
+    type: 'news-feed',
+    eyebrow: 'The latest',
+    title: 'News & events',
+    // The three seeded items are the newest published ones, so `latest` shows
+    // them newest first without pinning their ids (reference/screens/news@1440.png).
+    mode: 'latest',
+    limit: 3,
+    // Q-11: every button defaults to the Organogenesis site.
+    cta: {
+      label: 'View all news & events',
+      url: 'https://www.organogenesis.com/',
+      newTab: false,
+      showArrow: true
+    }
   }
 ];
