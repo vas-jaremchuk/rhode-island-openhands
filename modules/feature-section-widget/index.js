@@ -11,6 +11,9 @@ import {
 // so the rule is enforced in `handlers` when the page is saved.
 const COLLAGE_IMAGES = 5;
 
+// The partners strip takes at most eight logos (reference/spec/03-backend.md §6).
+const PARTNERS_MAX = 8;
+
 export default {
   extend: '@apostrophecms/widget-type',
   options: {
@@ -52,6 +55,41 @@ export default {
           }
         ],
         def: 'afterMedia'
+      },
+      theme: {
+        type: 'select',
+        label: 'Theme',
+        help: 'Section background. The collage design is white; the partners design is the light grey surface.',
+        choices: [
+          {
+            label: 'White',
+            value: 'light'
+          },
+          {
+            label: 'Light grey',
+            value: 'surface'
+          }
+        ],
+        def: 'light'
+      },
+      partnersHeading: {
+        type: 'string',
+        label: 'Partners heading',
+        help: 'The line above the logo strip, for example "Our college partnerships".',
+        max: 80,
+        if: { variant: 'partners' }
+      },
+      _partners: {
+        type: 'relationship',
+        label: 'College partners',
+        help: 'Up to eight partners. The order here is the order of the logo strip.',
+        withType: 'college-partner',
+        // The strip needs each partner's logo. A relationship is joined without
+        // the related piece's own relationships unless it names them here
+        // (`schema.relate` passes `relationships: false` otherwise).
+        withRelationships: [ '_logo' ],
+        max: PARTNERS_MAX,
+        if: { variant: 'partners' }
       },
       _collageImages: {
         type: 'relationship',

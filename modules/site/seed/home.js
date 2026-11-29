@@ -89,5 +89,40 @@ export default [
     // them in Figma order without pinning their ids.
     mode: 'latest',
     limit: 6
+  },
+  {
+    type: 'feature-section',
+    variant: 'partners',
+    // Node map row 5: the Education section sits on the light grey surface.
+    theme: 'surface',
+    eyebrow: 'Where',
+    title: 'Education connects',
+    // Q-3: the Figma copy is still lorem ipsum; keep it until real copy arrives.
+    lead: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+    cta: {
+      label: 'Learn about our partnerships',
+      url: 'https://www.organogenesis.com/',
+      newTab: false,
+      showArrow: true
+    },
+    // Node map row 5: the button (2279:91) sits between the lead and the video.
+    ctaPosition: 'afterLead',
+    video: {
+      media: 'https://www.youtube.com/watch?v=YqP8s2M4xig',
+      title: 'Our college partnerships'
+    },
+    partnersHeading: 'Our college partnerships',
+    // The logo-strip order of node 2279:77, keyed by the `slug` in
+    // `seed/partners.js` (the widget relationship's order is the display order).
+    partners: [
+      'college-partner-brown-university',
+      'college-partner-university-of-rhode-island',
+      'college-partner-rhode-island-college',
+      'college-partner-community-college-of-rhode-island',
+      'college-partner-providence-college'
+    ],
+    images: {
+      'video._poster': 'Education video poster'
+    }
   }
 ];

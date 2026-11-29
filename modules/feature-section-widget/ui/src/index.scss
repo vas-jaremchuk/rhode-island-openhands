@@ -1,9 +1,8 @@
-// Facility (collage) — reference/spec/02-design-system.md §Components
-// `image-collage` (node 2279:179), §Section layouts row 2 and
-// reference/screens/facility@1440.png / @375.png. Tokens only.
+// Facility (collage) and Education (partners) — reference/spec/02-design-system.md
+// §Components `image-collage` (node 2279:179) and `logo-strip` (node 2279:77),
+// §Section layouts rows 2 and 5, and reference/screens/facility@1440.png /
+// @375.png and education@1440.png / @375.png. Tokens only.
 //
-// The shared widget also renders Education (`partners`), whose styles land with
-// that Task; this file names the Facility block only.
 // The widget bundle is built on its own, so it cannot reach the asset bundle's
 // `mq()` mixin; the breakpoints are `$bp-md` / `$bp-lg` (768 / 1200 px).
 .s-facility {
@@ -101,5 +100,118 @@
 
   @media (min-width: 768px) {
     margin-block-start: 36px;
+  }
+}
+
+// Education (partners) — §Section layouts row 5 and
+// reference/screens/education@1440.png / @375.png. The partners design sits on
+// `--c-surface` (node map row 5); the strip is wider than the viewport, so the
+// section clips it and the page keeps no horizontal scrollbar (issue #19).
+.s-education {
+  background: var(--c-surface);
+  overflow: hidden;
+  // §Typography `title-xl`: Education tracking is 5.06 px at the 62 px desktop
+  // title (Q-4), the same value as Facility; 5.06 / 62 = 0.0816em.
+  --title-tracking: 0.0816em;
+}
+
+// §6 `theme`: the field wins over the variant default, so an editor can put
+// either section on white or the light grey surface.
+.s-facility[data-theme='surface'],
+.s-education[data-theme='surface'] {
+  background: var(--c-surface);
+}
+
+.s-facility[data-theme='light'],
+.s-education[data-theme='light'] {
+  background: var(--c-white);
+}
+
+// §Layout: heading → lead 20 / 24, the same pair as Facility.
+.s-education__lead {
+  max-inline-size: 708px;
+  margin-inline: auto;
+  margin-block-start: 20px;
+  color: var(--c-text);
+  text-align: center;
+
+  @media (min-width: 768px) {
+    margin-block-start: 24px;
+  }
+}
+
+// reference/screens/education@1440.png (button node 2279:91): the centred
+// button follows the lead, 36 px below it.
+.s-education__cta {
+  display: flex;
+  justify-content: center;
+  margin-block-start: 36px;
+}
+
+// reference/screens/education@1440.png: 60 px from the button to the video on
+// desktop, 48 px at 375.
+.s-education__video {
+  margin-block-start: 48px;
+
+  @media (min-width: 768px) {
+    margin-block-start: 60px;
+  }
+}
+
+// reference/screens/education@1440.png: 64 px from the video to the partners
+// heading at 375, 90 px at 1440.
+.s-education__partners {
+  margin-block-start: 64px;
+
+  @media (min-width: 768px) {
+    margin-block-start: 90px;
+  }
+}
+
+// §Typography `partners-heading` = `eyebrow` (22 / 62 desktop, 18 / 18 mobile),
+// which `t-eyebrow` already renders.
+.s-education__partners-heading {
+  margin: 0;
+  color: var(--c-blue);
+  text-align: center;
+}
+
+// §Components `logo-strip`: 5 logos with 96 px gaps and heights in the design's
+// 84–122 px range at 1440, about 50 px at 375. The row is wider than the
+// viewport and bleeds past both edges; at 375 it starts just off the left edge,
+// as in reference/screens/education@375.png.
+.s-education__logos {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  margin: 44px 0 0 -8px;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: 768px) {
+    justify-content: center;
+    gap: 96px;
+    margin: 50px 0 0;
+  }
+}
+
+.s-education__logo {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.s-education__logo-link {
+  display: flex;
+  align-items: center;
+}
+
+.s-education__logo .c-picture {
+  display: block;
+  inline-size: auto;
+  block-size: 50px;
+
+  @media (min-width: 768px) {
+    block-size: 100px;
   }
 }

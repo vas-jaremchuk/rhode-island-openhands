@@ -269,9 +269,11 @@ export default {
       },
 
       // Adds the home page section widgets of `seed/home.js` to the `main` area
-      // in Figma order. The widget type is the idempotency key, so a second run
-      // adds nothing and an editor's copy, order and extra widgets survive.
-      // Pages are draft/published, so the area is written on the draft and then
+      // in Figma order. The widget type (plus `variant` where a type renders
+      // more than one section, as `feature-section` does for Facility and
+      // Education) is the idempotency key, so a second run adds nothing and an
+      // editor's copy, order and extra widgets survive. Pages are
+      // draft/published, so the area is written on the draft and then
       // published — what anonymous visitors see.
       async seedHome(req) {
         const draftReq = self.apos.task.getReq({ mode: 'draft' });
@@ -286,7 +288,9 @@ export default {
         const items = [ ...(area.items || []) ];
         let changed = false;
         for (const entry of homeSections) {
-          if (items.some((item) => item.type === entry.type)) {
+          const exists = items.some((item) => item.type === entry.type &&
+            (entry.variant === undefined || item.variant === entry.variant));
+          if (exists) {
             continue;
           }
           items.push(await self.homeWidget(draftReq, entry));
@@ -309,10 +313,12 @@ export default {
       // stored as the related piece's `_id`, looked up by the media-library
       // title the seed imported it under. An entry may name several images
       // (the Facility collage) and may target an image inside an object field
-      // with a dot path (`video._poster`).
+      // with a dot path (`video._poster`). `partners` lists `college-partner`
+      // slugs in logo-strip order (the Education section).
       async homeWidget(req, {
         type,
         images = {},
+        partners = [],
         ...fields
       }) {
         const widget = {
@@ -341,6 +347,17 @@ export default {
             target = target[part];
           }
           target[key] = relations;
+        }
+        if (partners.length) {
+          const partnerModule = self.apos.modules['college-partner'];
+          widget._partners = [];
+          for (const slug of partners) {
+            const partner = await partnerModule.find(req, { slug }).toObject();
+            if (!partner) {
+              throw new Error(`site:seed: the college partner "${slug}" for the ${type} widget is missing`);
+            }
+            widget._partners.push({ _id: partner._id });
+          }
         }
         // `page.update` does not run the schema converters, so convert the
         // widget here the way the editor's save would: oEmbed strings become

@@ -244,9 +244,11 @@ export function Carousel({
 // sizes, `sizes` from the caller, intrinsic width and height to prevent layout
 // shift, and `alt` from the image piece (reference/spec/04-frontend.md
 // §Templates). `priority` turns off lazy loading and raises the fetch priority
-// for the hero and the Facility poster.
+// for the hero and the Facility poster. `alt` overrides the image piece's own
+// alt text when the design needs the surrounding content's wording (the
+// Education logo strip uses the partner title).
 export function Picture({
-  apos, image, sizes, priority = false
+  apos, image, sizes, priority = false, alt
 }) {
   const attachment = image?.attachment;
   if (!attachment) {
@@ -260,7 +262,7 @@ export function Picture({
       sizes={sizes || undefined}
       width={apos.attachment.getWidth(attachment)}
       height={apos.attachment.getHeight(attachment)}
-      alt={image.alt || ''}
+      alt={alt ?? (image.alt || '')}
       loading={priority ? 'eager' : 'lazy'}
       fetchpriority={priority ? 'high' : undefined}
       decoding={priority ? undefined : 'async'}

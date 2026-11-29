@@ -34,7 +34,8 @@ describe('facility section', function () {
   const draftHome = () => site.apos.page.find(draftReq(), { slug: '/' }).toObject();
   const facilityWidget = async () => {
     const home = await draftHome();
-    return home.main?.items?.find((item) => item.type === 'feature-section');
+    // Education also uses `feature-section`; the facility is the collage variant.
+    return home.main?.items?.find((item) => item.type === 'feature-section' && item.variant === 'collage');
   };
   const homeHtml = async () => {
     const response = await fetch(`${site.url}/`);
@@ -131,7 +132,10 @@ describe('facility section', function () {
 
       assert.equal(home.main.items[0].type, 'hero');
       assert.equal(home.main.items[1].type, 'feature-section');
-      assert.equal(home.main.items.filter(({ type }) => type === 'feature-section').length, 1);
+      assert.equal(
+        home.main.items.filter(({ type, variant }) => type === 'feature-section' && variant === 'collage').length,
+        1
+      );
     });
 
     it('fills the Figma copy, video and button', async () => {
@@ -168,7 +172,8 @@ describe('facility section', function () {
       const before = await facilityWidget();
       await site.apos.task.invoke('site:seed');
       const home = await draftHome();
-      const facilities = home.main.items.filter(({ type }) => type === 'feature-section');
+      const facilities = home.main.items
+        .filter(({ type, variant }) => type === 'feature-section' && variant === 'collage');
 
       assert.equal(facilities.length, 1);
       assert.equal(facilities[0]._id, before._id);
@@ -291,7 +296,7 @@ describe('facility section', function () {
     const patchHome = async (collageImages) => {
       const home = await draftHome();
       const main = structuredClone(home.main);
-      const item = main.items.find(({ type }) => type === 'feature-section');
+      const item = main.items.find(({ type, variant }) => type === 'feature-section' && variant === 'collage');
       item._collageImages = collageImages(item._collageImages);
       return jar.patch(`/api/v1/@apostrophecms/page/${encodeURIComponent(home._id)}`, { main });
     };
@@ -325,7 +330,7 @@ describe('facility section', function () {
 
       assert.equal(response.status, 200);
       const saved = await response.json();
-      const item = saved.main.items.find(({ type }) => type === 'feature-section');
+      const item = saved.main.items.find(({ type, variant }) => type === 'feature-section' && variant === 'collage');
       assert.equal(item._collageImages.length, 5);
     });
   });
