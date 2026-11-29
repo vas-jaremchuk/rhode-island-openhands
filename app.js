@@ -39,6 +39,20 @@ export const aposOptions = {
     '@apostrophecms/attachment': {},
     // Header and SEO settings for the site chrome (reference/spec/03-backend.md §4).
     '@apostrophecms/global': {},
+    // Contact notification email (reference/spec/03-backend.md §7). SMTP_URL is
+    // a nodemailer connection URL; without it the JSON transport keeps local
+    // runs self-contained and the contact form logs that nothing was delivered.
+    '@apostrophecms/email': {
+      options: {
+        from: process.env.SMTP_FROM ||
+          '"Organogenesis Rhode Island" <noreply@organo-ri.local>',
+        nodemailer: process.env.SMTP_URL || {
+          jsonTransport: true
+        }
+      }
+    },
+    // Accepts contact form submissions, stores them and sends the email.
+    'contact-form': {},
     // `asset` supports the project's build for client-side assets.
     asset: {},
     // Vite bundles client-side assets and provides hot module reloading.
