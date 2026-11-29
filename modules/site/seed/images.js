@@ -27,6 +27,11 @@ export default [
     title: 'Organogenesis 100-year lockup',
     alt: ''
   },
+  {
+    file: 'hero-mark-375.svg',
+    title: 'Organogenesis 100-year lockup mobile',
+    alt: ''
+  },
 
   // Facility
   {

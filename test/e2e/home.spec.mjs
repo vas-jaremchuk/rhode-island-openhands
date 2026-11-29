@@ -1,6 +1,6 @@
-// Browser foundation. Until the section Tasks land, the only page is the
-// starter's home page; these tests prove the harness itself: a page answers 200,
-// logs no console errors and passes axe at 1440 and 375 (the two Playwright
+// Browser foundation. Until the later section Tasks land, the home page holds
+// only the hero section; these tests prove the harness itself: a page answers
+// 200, logs no console errors and passes axe at 1440 and 375 (the two Playwright
 // projects in `playwright.config.js`).
 import { expect, test } from '@playwright/test';
 import { checkA11y, section } from './helpers.mjs';
@@ -32,9 +32,8 @@ test.describe('home page', () => {
     expect(errors).toEqual([]);
   });
 
-  // The starter's welcome content is left in scope: axe reports only a
-  // `heading-order` (moderate) violation there, and the gate is serious and
-  // critical (reference/spec/04-frontend.md §Accessibility).
+  // The hero supplies the page's single h1 (visually hidden); axe must report
+  // nothing serious or critical (reference/spec/04-frontend.md §Accessibility).
   test('has no serious or critical axe violations', async ({ page }) => {
     await page.goto('/');
     await checkA11y(page);

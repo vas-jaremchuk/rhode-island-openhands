@@ -68,3 +68,21 @@ pre {
   outline: 3px solid var(--c-blue);
   outline-offset: 2px;
 }
+
+// Content that assistive technology announces but sighted visitors do not see.
+// The hero's h1 is the page's only heading at the top level
+// (reference/spec/04-frontend.md §Templates); `display: none` or
+// `visibility: hidden` would remove it from the accessibility tree, so the
+// 1 px clipped box keeps it announced.
+.u-visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

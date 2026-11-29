@@ -70,6 +70,9 @@ export const aposOptions = {
     // Contact form submissions, private to admins and editors
     // (reference/spec/03-backend.md §5).
     'contact-submission': {},
+    // Section widgets (reference/spec/03-backend.md §6). Each renders one
+    // `<section class="s-<name>">` of the one-page home page.
+    'hero-widget': {},
     // CLI tasks that build the demo content (`site:seed`, `site:reset`).
     site: {}
   }

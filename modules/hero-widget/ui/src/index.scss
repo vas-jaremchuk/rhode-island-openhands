@@ -1,0 +1,73 @@
+// Hero — reference/spec/02-design-system.md node map row 1 (hero part) and
+// §Layout (226 px mobile / 617 px desktop), reference/spec/04-frontend.md
+// §Section layouts (Hero). Tokens only: colours and gradients come from
+// `--c-*` / `--g-*` (scripts/check-tokens.mjs).
+//
+// The widget bundle is built on its own, so it cannot reach the `mq()` mixin in
+// the asset bundle; `1200px` is `$bp-lg` / `--bp-lg` (reference/spec/
+// 02-design-system.md §Layout).
+
+.s-hero {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  // Node 2161:253: 226 px under the 50 px mobile bar. The mark starts 34 px
+  // into the frame (node 2161:254), measured from reference/screens/hero@375.png.
+  min-block-size: 226px;
+  padding-block-start: 34px;
+  overflow: hidden;
+  // The photo covers the frame; this is the fallback while a new widget is
+  // empty and for the moment before the image paints.
+  background: var(--c-blue);
+}
+
+@media (min-width: 1200px) {
+  .s-hero {
+    // Node 2279:190: the 617 px desktop frame, with the lock-up at y = 211
+    // (node 2279:192), measured from reference/screens/hero@1440.png.
+    min-block-size: 617px;
+    padding-block-start: 211px;
+  }
+}
+
+.s-hero__media {
+  position: absolute;
+  inset: 0;
+
+  .c-picture {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+}
+
+// The brand gradient sits over the photo; the widget's `backgroundOpacity`
+// field drives its opacity (70% by default, reference/spec/02-design-system.md
+// §Colour tokens).
+.s-hero__gradient {
+  position: absolute;
+  inset: 0;
+  background: var(--g-brand);
+  pointer-events: none;
+}
+
+.s-hero__lockup {
+  position: relative;
+  z-index: 1;
+  // Node 2161:254: the mobile mark is 203 × 147; node 2279:192: the desktop
+  // lock-up is 411 × 296.
+  inline-size: 203px;
+}
+
+@media (min-width: 1200px) {
+  .s-hero__lockup {
+    inline-size: 411px;
+  }
+}
+
+.s-hero__lockup-img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
