@@ -110,6 +110,13 @@ $_scale: (
     size: (22, 24),
     line: (32, 35)
   ),
+  // §Typography `lead`, Impact pair: 22 / 32 on mobile, 22 / 36 on desktop.
+  lead-impact: (
+    family: body,
+    weight: 400,
+    size: (22, 22),
+    line: (32, 36)
+  ),
   body: (
     family: body,
     weight: 400,
