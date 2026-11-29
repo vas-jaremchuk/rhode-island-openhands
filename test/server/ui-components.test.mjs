@@ -264,6 +264,17 @@ describe('shared UI components', function () {
       assert.match(html, /fetchpriority="high"/);
     });
 
+    it('uses an explicit alt over the image piece alt', async () => {
+      const html = await render(ui.Picture({
+        apos: site.apos,
+        image,
+        alt: 'Brown University'
+      }));
+
+      assert.match(html, /alt="Brown University"/);
+      assert.doesNotMatch(html, /alt="A technician in a cleanroom"/);
+    });
+
     it('renders nothing without an attachment', async () => {
       assert.equal(await render(ui.Picture({
         apos: site.apos,
