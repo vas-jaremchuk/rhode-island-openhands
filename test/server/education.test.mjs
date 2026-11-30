@@ -168,7 +168,7 @@ describe('education section', function () {
     it('renders one education section on the surface theme', async () => {
       const section = await sectionHtml();
 
-      assert.match(section, /^<section class="s-education s-education--partners section" data-theme="surface"/);
+      assert.match(section, /^<section class="s-education s-education--partners section" id="education" data-theme="surface"/);
       assert.match(section, /aria-labelledby="s-education-heading-[^"]+"/);
       assert.match(section, /class="c-section-heading__eyebrow t-eyebrow">Where</);
       assert.match(section, new RegExp(`class="c-section-heading__title t-title-xl">${TITLE}<`));

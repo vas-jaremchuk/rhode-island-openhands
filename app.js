@@ -57,9 +57,6 @@ export const aposOptions = {
     asset: {},
     // Vite bundles client-side assets and provides hot module reloading.
     '@apostrophecms/vite': {},
-    'default-page': {},
-    'nested-layout-widget': {},
-    'nested-column-widget': {},
     // News & Events pieces the news section lists (reference/spec/03-backend.md §5).
     'news-item': {},
     // Community posts the community section lists (reference/spec/03-backend.md §5).

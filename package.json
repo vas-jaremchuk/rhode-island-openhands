@@ -14,7 +14,8 @@
     "lint": "eslint . && node scripts/check-tokens.mjs",
     "test": "mocha 'test/server/**/*.test.mjs' --timeout 60000",
     "test:e2e": "playwright test",
-    "ci": "npm run lint && npm test && npm run build && npm run test:e2e"
+    "test:visual": "playwright test --config playwright.visual.config.js",
+    "ci": "npm run lint && npm test && npm run build && npm run test:e2e && npm run test:visual"
   },
   "nodemonConfig": {
     "delay": 1000,
