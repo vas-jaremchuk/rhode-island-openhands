@@ -1,13 +1,9 @@
-// This configures the @apostrophecms/page module to add a "home" page type to the
-// pages menu
+// The one-page site has a single page type: the Home page
+// (reference/spec/03-backend.md §3).
 
 export default {
   options: {
     types: [
-      {
-        name: 'default-page',
-        label: 'Default'
-      },
       {
         name: '@apostrophecms/home-page',
         label: 'Home'

@@ -20,6 +20,8 @@ export default [
   {
     type: 'feature-section',
     variant: 'collage',
+    // In-page anchor for #facility links (reference/spec/03-backend.md §6).
+    anchor: 'facility',
     eyebrow: 'About our',
     title: 'Rhode Island facility',
     lead: 'Rhode Island is a vital hub for New England\'s biomanufacturing industry, and we\'re excited to grow our presence in Smithfield.',
@@ -49,6 +51,7 @@ export default [
   },
   {
     type: 'impact',
+    anchor: 'impact',
     eyebrow: 'How we\'re',
     title: 'Making a difference',
     lead: 'New England is our home, and our investment in Smithfield strengthens our ties to the region. We\'re driving economic growth, fostering collaboration, and creating exciting career opportunities in biotech, biomanufacturing, and research.',
@@ -81,6 +84,7 @@ export default [
   },
   {
     type: 'community-feed',
+    anchor: 'community',
     eyebrow: 'From our',
     title: 'Community',
     // The Figma heading is left aligned; `sectionHeading()` defaults to centre.
@@ -93,6 +97,7 @@ export default [
   {
     type: 'feature-section',
     variant: 'partners',
+    anchor: 'education',
     // Node map row 5: the Education section sits on the light grey surface.
     theme: 'surface',
     eyebrow: 'Where',
@@ -127,6 +132,7 @@ export default [
   },
   {
     type: 'news-feed',
+    anchor: 'news',
     eyebrow: 'The latest',
     title: 'News & events',
     // The three seeded items are the newest published ones, so `latest` shows
@@ -143,6 +149,7 @@ export default [
   },
   {
     type: 'careers',
+    anchor: 'careers',
     eyebrow: 'Join our',
     title: 'team',
     body: 'We\'re looking for top talent in Smithfield to join our mission. Explore career opportunities and be part of the future of regenerative medicine.',
@@ -160,6 +167,7 @@ export default [
   },
   {
     type: 'about',
+    anchor: 'about',
     eyebrow: 'About',
     title: 'Organogenesis',
     body: 'Organogenesis Holdings Inc. is a leading regenerative medicine company developing, manufacturing, and commercializing advanced solutions for wound care, surgical applications, and sports medicine. We offer a comprehensive portfolio of innovative regenerative products that support patients across the continuum of care.',
