@@ -181,6 +181,34 @@ $_scale: (
     size: (18, 18),
     line: (31, 31)
   ),
+  // §Typography `contact-name`, `contact-role` and `contact-email`: the Media
+  // Inquiries block of the Contact section. The email is underlined.
+  contact-name: (
+    family: body,
+    weight: 700,
+    size: (22, 22),
+    line: (32, 32)
+  ),
+  contact-role: (
+    family: body,
+    weight: 500,
+    size: (18, 18),
+    line: (32, 32)
+  ),
+  contact-email: (
+    family: body,
+    weight: 500,
+    size: (22, 22),
+    line: (32, 32),
+    underline: true
+  ),
+  // §Typography `form-label`: the contact form's floating labels.
+  form-label: (
+    family: alt,
+    weight: 400,
+    size: (14, 14),
+    line: (42, 42)
+  ),
   // §Typography `nav` (header links): Libre Franklin 700 12/42, tracking 0.05em.
   nav: (
     family: alt,

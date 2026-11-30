@@ -81,6 +81,9 @@ export const aposOptions = {
     // The navy About section with the logo-mark watermark and yellow-outline
     // button (reference/spec/03-backend.md §6).
     'about-widget': {},
+    // The contact form and Media Inquiries block (reference/spec/03-backend.md
+    // §6), served by the `contact-form` service.
+    'contact-widget': {},
     // CLI tasks that build the demo content (`site:seed`, `site:reset`).
     site: {}
   }
