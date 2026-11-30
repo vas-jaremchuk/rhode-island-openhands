@@ -117,6 +117,13 @@ $_scale: (
     size: (22, 22),
     line: (32, 36)
   ),
+  // §Typography `lead`, Careers and About pair: 22 / 32 at both design widths.
+  lead-careers: (
+    family: body,
+    weight: 400,
+    size: (22, 22),
+    line: (32, 32)
+  ),
   body: (
     family: body,
     weight: 400,

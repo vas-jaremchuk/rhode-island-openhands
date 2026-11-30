@@ -140,5 +140,22 @@ export default [
       newTab: false,
       showArrow: true
     }
+  },
+  {
+    type: 'careers',
+    eyebrow: 'Join our',
+    title: 'team',
+    body: 'We\'re looking for top talent in Smithfield to join our mission. Explore career opportunities and be part of the future of regenerative medicine.',
+    // Node map row 7: the image sits on the right and the button has no arrow.
+    imagePosition: 'right',
+    cta: {
+      label: 'Browse careers',
+      url: 'https://www.organogenesis.com/',
+      newTab: false,
+      showArrow: false
+    },
+    images: {
+      _image: 'Careers image'
+    }
   }
 ];
