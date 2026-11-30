@@ -13,6 +13,7 @@ export default {
             impact: {},
             'community-feed': {},
             'news-feed': {},
+            careers: {},
             '@apostrophecms/layout': {},
             '@apostrophecms/rich-text': {},
             '@apostrophecms/image': {},

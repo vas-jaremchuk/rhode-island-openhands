@@ -1,0 +1,108 @@
+// Careers — reference/spec/02-design-system.md node map row 7,
+// reference/spec/04-frontend.md §Section layouts (Careers) and
+// reference/screens/careers@1440.png / @375.png. Tokens only: colours come
+// from `--c-*` (scripts/check-tokens.mjs).
+//
+// The widget bundle is built on its own, so it cannot reach the asset bundle's
+// `mq()` mixin; `1200px` is `$bp-lg` / `--bp-lg`
+// (reference/spec/02-design-system.md §Layout).
+
+.s-careers {
+  background: var(--c-white);
+  // §Typography `title-l`: Careers tracking is 6.44 px at the 46 px desktop
+  // title (Q-4 keeps the per-section value); 6.44 / 46 = 0.14em, the default
+  // of the shared `.t-title-l` utility.
+  --title-tracking: 0.14em;
+}
+
+// Mobile: heading, body, image, button, in that order
+// (reference/screens/careers@375.png). `display: contents` lets the text
+// column's children take their place in this single column, so the image can
+// sit between the body and the button; at `lg` the column is a group again.
+.s-careers__inner {
+  display: flex;
+  flex-direction: column;
+}
+
+.s-careers__content {
+  display: contents;
+}
+
+// §Layout: heading → lead 20 px on mobile, 24 px at `lg`.
+.s-careers__body {
+  margin-block-start: 20px;
+  color: var(--c-text);
+  text-align: center;
+}
+
+// reference/screens/careers@375.png: the image is the full 347 px container
+// width between the text and the button. Above the mobile design it stops
+// growing at the desktop 535 px.
+.s-careers__media {
+  order: 3;
+  align-self: center;
+  inline-size: 100%;
+  max-inline-size: 535px;
+  margin-block-start: 36px;
+
+  .c-picture {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+}
+
+.s-careers__cta {
+  order: 4;
+  display: flex;
+  justify-content: center;
+  margin-block-start: 36px;
+}
+
+@media (min-width: 1200px) {
+  // Node map row 7: the 422 px text column and the 535² image span the
+  // 1100 px container with 143 px between them. The text column is centred
+  // vertically against the image.
+  .s-careers__inner {
+    display: grid;
+    grid-template-columns: 422px 535px;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .s-careers__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .s-careers__body {
+    margin-block-start: 24px;
+  }
+
+  .s-careers__media {
+    order: 0;
+    margin-block-start: 0;
+
+    .c-picture {
+      inline-size: 535px;
+      block-size: 535px;
+    }
+  }
+
+  .s-careers__cta {
+    order: 0;
+    margin-block-start: 36px;
+  }
+
+  // `imagePosition: left`: the media takes the first (535 px) column and the
+  // text column the second (422 px).
+  .s-careers--image-left .s-careers__inner {
+    grid-template-columns: 535px 422px;
+  }
+
+  .s-careers--image-left .s-careers__media {
+    order: -1;
+  }
+}
