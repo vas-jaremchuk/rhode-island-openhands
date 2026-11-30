@@ -14,6 +14,7 @@ export default {
             'community-feed': {},
             'news-feed': {},
             careers: {},
+            about: {},
             '@apostrophecms/layout': {},
             '@apostrophecms/rich-text': {},
             '@apostrophecms/image': {},

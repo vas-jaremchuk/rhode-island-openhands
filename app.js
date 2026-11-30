@@ -78,6 +78,9 @@ export const aposOptions = {
     'community-feed-widget': {},
     'news-feed-widget': {},
     'careers-widget': {},
+    // The navy About section with the logo-mark watermark and yellow-outline
+    // button (reference/spec/03-backend.md §6).
+    'about-widget': {},
     // CLI tasks that build the demo content (`site:seed`, `site:reset`).
     site: {}
   }
