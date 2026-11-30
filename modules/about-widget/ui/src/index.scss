@@ -1,0 +1,60 @@
+// About — reference/spec/02-design-system.md node map row 8,
+// §Components `button--outline-yellow` and reference/spec/04-frontend.md
+// §Section layouts (About). Tokens only: the gradient comes from `--g-navy`
+// (scripts/check-tokens.mjs).
+//
+// The widget bundle is built on its own, so it cannot reach the `mq()` mixin;
+// `1200px` is `$bp-lg` / `--bp-lg` (reference/spec/02-design-system.md §Layout).
+
+.s-about {
+  position: relative;
+  overflow: hidden;
+  // Node map row 8: the navy gradient, no image.
+  background: var(--g-navy);
+  color: var(--c-white);
+  text-align: center;
+}
+
+// Node map row 8: the 314 × 415 logo mark, centred behind the text. It is
+// decorative, so it ignores pointer events and is hidden from assistive tech.
+.s-about__watermark {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  z-index: 0;
+  inline-size: 314px;
+  block-size: 415px;
+  translate: -50% -50%;
+  pointer-events: none;
+
+  .c-picture {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+  }
+}
+
+.s-about__content {
+  position: relative;
+  z-index: 1;
+}
+
+// §Layout: heading → lead 20 / 24, and the design's 874 px text column.
+.s-about__body {
+  max-inline-size: 874px;
+  margin-block-start: 20px;
+  margin-inline: auto;
+  color: var(--c-white);
+  text-align: center;
+
+  @media (min-width: 768px) {
+    margin-block-start: 24px;
+  }
+}
+
+// reference/screens/about@1440.png: the button sits 36 px under the body.
+.s-about__cta {
+  display: flex;
+  justify-content: center;
+  margin-block-start: 36px;
+}

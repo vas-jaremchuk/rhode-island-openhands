@@ -157,5 +157,21 @@ export default [
     images: {
       _image: 'Careers image'
     }
+  },
+  {
+    type: 'about',
+    eyebrow: 'About',
+    title: 'Organogenesis',
+    body: 'Organogenesis Holdings Inc. is a leading regenerative medicine company developing, manufacturing, and commercializing advanced solutions for wound care, surgical applications, and sports medicine. We offer a comprehensive portfolio of innovative regenerative products that support patients across the continuum of care.',
+    // Node map row 8: the yellow-outline button has no arrow.
+    cta: {
+      label: 'Learn more',
+      url: 'https://www.organogenesis.com/',
+      newTab: false,
+      showArrow: false
+    },
+    images: {
+      _watermark: 'About logo mark'
+    }
   }
 ];

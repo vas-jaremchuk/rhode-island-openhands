@@ -30,8 +30,13 @@ export function Icon({
 // §Components: one heading element with the eyebrow and title as two spans,
 // centred or left, blue or white. `level` is the schema's `headingLevel`
 // (h2 by default; h3 inside another section). `size` is the title style from
-// §Typography: `xl` (62 px, Facility / Education / News) or `l` (46 px,
-// Impact / Community / Careers).
+// §Typography: `xl` (62 px, Facility / Education / News), `l` (46 px, Impact /
+// Community / Careers) or `l-wide` (46 / 48, About / Contact).
+const TITLE_CLASSES = {
+  l: 't-title-l',
+  'l-wide': 't-title-l-wide'
+};
+
 export function SectionHeading({
   eyebrow, title, level = 'h2', align = 'center', tone = 'blue', size = 'xl', id
 }) {
@@ -43,7 +48,7 @@ export function SectionHeading({
   const Heading = level === 'h3' ? 'h3' : 'h2';
   const alignClass = align === 'left' ? 'left' : 'center';
   const toneClass = tone === 'white' ? 'white' : 'blue';
-  const titleClass = size === 'l' ? 't-title-l' : 't-title-xl';
+  const titleClass = TITLE_CLASSES[size] || 't-title-xl';
   return (
     <Heading id={id} className={`c-section-heading c-section-heading--${alignClass} c-section-heading--${toneClass}`}>
       {eyebrow && <span className='c-section-heading__eyebrow t-eyebrow'>{eyebrow}</span>}
