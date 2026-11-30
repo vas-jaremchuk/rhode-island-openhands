@@ -1,3 +1,9 @@
 {
-  "readMore": "Read more"
+  "readMore": "Read more",
+  "contactAreaOfInterest": "Area of interest",
+  "contactFullName": "Full name",
+  "contactEmail": "Email",
+  "contactHoneypot": "Leave this field empty",
+  "contactInvalid": "Please check the highlighted fields.",
+  "contactError": "Something went wrong. Please try again."
 }

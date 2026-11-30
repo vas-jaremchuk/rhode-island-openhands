@@ -173,5 +173,19 @@ export default [
     images: {
       _watermark: 'About logo mark'
     }
+  },
+  {
+    type: 'contact',
+    // Node map row 9: the Figma copy, and the anchor the header's CONTACT US
+    // link scrolls to (`#contact`, Q-11).
+    title: 'CONTACT US',
+    submitLabel: 'Submit',
+    mediaHeading: 'Media Inquiries',
+    mediaContact: {
+      name: 'Cheston Turbyfill',
+      role: 'VP of Corporate Communications, Organogenesis',
+      email: 'communications@organo.com'
+    },
+    anchor: 'contact'
   }
 ];

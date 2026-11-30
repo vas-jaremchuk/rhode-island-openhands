@@ -1,0 +1,147 @@
+// Contact — reference/spec/02-design-system.md node map row 9, §Components
+// `form-field` / `media-contact`, reference/spec/04-frontend.md §Section
+// layouts (Contact) and reference/screens/contact@1440.png / @375.png. Tokens
+// only.
+//
+// The widget bundle is built on its own, so it cannot reach the `mq()` mixin;
+// `1200px` is `$bp-lg` / `--bp-lg` (reference/spec/02-design-system.md
+// §Layout).
+
+.s-contact {
+  // Node map row 9: the --g-contact gradient.
+  background: var(--g-contact);
+}
+
+// Mobile (reference/screens/contact@375.png): CONTACT US centred, then the
+// form, then Media Inquiries under it.
+.s-contact__inner {
+  display: flex;
+  flex-direction: column;
+}
+
+.s-contact__main {
+  display: flex;
+  flex-direction: column;
+}
+
+// Node map row 9: 36 px between the heading and the first field.
+.s-contact__form {
+  margin-block-start: 36px;
+}
+
+// §Components `form-field`: 16 px between fields.
+.s-contact__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+// The error line under the box belongs to its field, so it travels with it.
+.s-contact__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+// reference/screens/contact@375.png: the button is centred under the fields.
+.s-contact__actions {
+  display: flex;
+  justify-content: center;
+  margin-block-start: 36px;
+}
+
+// The live region is always in the document so the enhanced form can announce
+// into it; it takes no space while it is empty.
+.s-contact__status {
+  margin-block-start: 16px;
+  color: var(--c-blue);
+
+  &:empty {
+    margin: 0;
+  }
+}
+
+// reference/screens/contact@375.png: Media Inquiries sits under the button.
+.s-contact__media {
+  margin-block-start: 60px;
+}
+
+// The divider is the desktop design only.
+.s-contact__divider {
+  display: none;
+}
+
+// §Components `media-contact`: `subhead` heading in --c-blue with the 75 px
+// yellow rule, then the name / role / email in --c-text.
+.s-contact__media-heading {
+  color: var(--c-blue);
+
+  &::after {
+    content: '';
+    display: block;
+    inline-size: 75px;
+    block-size: 2px;
+    margin-block-start: 10px;
+    background: var(--c-yellow);
+  }
+}
+
+.s-contact__contact {
+  margin-block-start: 28px;
+}
+
+.s-contact__name,
+.s-contact__role {
+  color: var(--c-text);
+}
+
+.s-contact__email {
+  color: var(--c-text);
+}
+
+@media (min-width: 1200px) {
+  // Node map row 9: the 648 px form, the 380 px divider at x 933 and Media
+  // Inquiries at x 1004. The 2 px divider sits 113 px after the form and 69 px
+  // before the media column (the `contact-divider.svg` fixture is 380 × 2); the
+  // 306 px media column runs past the 1100 px container, as the email line does
+  // in the design (x 1306).
+  .s-contact__inner {
+    display: grid;
+    grid-template-columns: 648px 113px 2px 69px 306px;
+  }
+
+  .s-contact__main {
+    grid-column: 1;
+  }
+
+  .s-contact__divider {
+    display: block;
+    grid-column: 3;
+    inline-size: 2px;
+    block-size: 380px;
+    background: var(--c-yellow);
+  }
+
+  .s-contact__media {
+    grid-column: 5;
+    // reference/screens/contact@1440.png: the Media Inquiries heading starts
+    // 24 px below the section's top padding.
+    margin-block-start: 24px;
+  }
+
+  // reference/screens/contact@1440.png: CONTACT US is left aligned on the
+  // desktop design and centred on mobile.
+  .s-contact .c-section-heading {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  // Node map row 9: the button sits at the form column's left edge.
+  .s-contact__actions {
+    justify-content: flex-start;
+  }
+
+  .s-contact__contact {
+    margin-block-start: 48px;
+  }
+}

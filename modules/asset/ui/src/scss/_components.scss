@@ -358,6 +358,118 @@
   }
 }
 
+// §Components `form-field`: w 648 desktop / 346 mobile, white bg, 1 px
+// --c-text border, radius 8, padding 7 34 / 7 14 and the `form-label` style.
+// The Figma "placeholder" is a real <label>: it sits centred while the field is
+// empty and floats to the top once the field has focus or a value, so it stays
+// visible after typing (reference/spec/04-frontend.md §Accessibility).
+.c-form-field {
+  position: relative;
+  block-size: 56px;
+  padding: 7px 14px;
+  border: 1px solid var(--c-text);
+  border-radius: 8px;
+  background: var(--c-white);
+
+  @include mq(lg) {
+    padding: 7px 34px;
+  }
+
+  // §Accessibility: the focus ring is blue on the light section.
+  &:focus-within {
+    outline: 3px solid var(--c-blue);
+    outline-offset: 2px;
+  }
+}
+
+.c-form-field__label {
+  @extend .t-form-label;
+
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 14px;
+  max-inline-size: calc(100% - 28px);
+  overflow: hidden;
+  color: var(--c-text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  translate: 0 -50%;
+
+  @include mq(lg) {
+    inset-inline-start: 34px;
+    max-inline-size: calc(100% - 68px);
+  }
+}
+
+// The floated label sits above the control's text: a text input stops matching
+// `:placeholder-shown` once it has a value, and the required select is `:valid`
+// once an area is chosen.
+.c-form-field:focus-within .c-form-field__label,
+.c-form-field:has(.c-form-field__control:not(:placeholder-shown)) .c-form-field__label,
+.c-form-field:has(select.c-form-field__control:valid) .c-form-field__label {
+  inset-block-start: 4px;
+  line-height: 0.875rem;
+  translate: none;
+}
+
+.c-form-field__control {
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--c-text);
+
+  // The ring belongs to the box, so the control does not draw a second one.
+  &:focus {
+    outline: none;
+  }
+}
+
+.c-form-field:focus-within .c-form-field__control,
+.c-form-field:has(.c-form-field__control:not(:placeholder-shown)) .c-form-field__control,
+.c-form-field:has(select.c-form-field__control:valid) .c-form-field__control {
+  padding-block-start: 14px;
+}
+
+// §Components `form-field`: the select has a 16 px chevron-down at the right.
+// `appearance: none` replaces the native arrow; the empty option has no text,
+// so the label is the only placeholder the visitor sees.
+select.c-form-field__control {
+  appearance: none;
+}
+
+.c-form-field__chevron {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 14px;
+  inline-size: 16px;
+  block-size: 16px;
+  color: var(--c-text);
+  pointer-events: none;
+  translate: 0 -50%;
+
+  .c-icon {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  @include mq(lg) {
+    inset-inline-end: 34px;
+  }
+}
+
+// The service's field error, under the box. The design system has no error
+// colour, so the message uses --c-blue, the accessible text colour on the
+// light section.
+.c-form-field-error {
+  @extend .t-form-label;
+
+  margin-block-start: 4px;
+  color: var(--c-blue);
+  line-height: 1.25rem;
+}
+
 // Site chrome — reference/spec/02-design-system.md node map rows 1 (header) and
 // 10 (footer), reference/spec/04-frontend.md §Section layouts, Q-5 (mobile
 // header is the logo only) and Q-6 (the footer is an empty block).
