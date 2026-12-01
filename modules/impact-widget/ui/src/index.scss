@@ -111,6 +111,18 @@
   color: var(--c-white);
 }
 
+// §Layout `md` (768 – 1199): two statistics per row, keeping the mobile
+// 309 px stat and 282 px rule. The desktop row of four is `lg` only.
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .s-impact__stats {
+    display: grid;
+    grid-template-columns: repeat(2, 309px);
+    justify-content: center;
+    align-items: start;
+    gap: 24px;
+  }
+}
+
 @media (min-width: 1200px) {
   .s-impact__stats {
     display: grid;

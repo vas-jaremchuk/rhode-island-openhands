@@ -1,8 +1,9 @@
 // Visual regression for the assembled home page —
 // reference/spec/05-sandbox-and-qa.md §Visual and reference/spec/02-design-system.md
-// node map. One screenshot per section at the two design widths (the `desktop`
-// and `mobile` projects in `playwright.visual.config.js`): nine sections × two
-// widths = the 18 baselines committed beside this file.
+// node map. One screenshot per section at the two design widths (`desktop`
+// 1440, `mobile` 375) and the two tablet widths (`tablet` 768, `tablet-wide`
+// 1024) from `playwright.visual.config.js`: nine sections × four widths = the
+// 36 baselines committed beside this file.
 //
 // The baselines are the page's own approved state, not the Figma exports: the
 // exports are the design target, and the fonts render differently, so the spec

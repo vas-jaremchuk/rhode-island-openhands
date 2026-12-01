@@ -91,6 +91,39 @@
   margin-block-start: 12px;
 }
 
+// §Layout `md` (768 – 1199): the mobile structure with a wider container and
+// 2-up news cards where the desktop shows 3. The cards become a plain grid,
+// so the carousel controls have nothing to scroll and disappear (as they do
+// from `lg`).
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .s-news .c-carousel {
+    margin-block-start: 20px;
+  }
+
+  .s-news .c-carousel--mobile-only .c-carousel__controls {
+    display: none;
+  }
+
+  .s-news .c-carousel--mobile-only .c-carousel__track {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    overflow: visible;
+    scroll-snap-type: none;
+    margin-inline-end: 0;
+  }
+
+  // The card fills its column instead of keeping the 333 px mobile width.
+  .s-news__card {
+    inline-size: auto;
+    max-inline-size: 100%;
+  }
+
+  .s-news__cta {
+    margin-block-start: 36px;
+  }
+}
+
 @media (min-width: 1200px) {
   // reference/screens/news@1440.png: 20 px between the heading block and the
   // card row (y = 233 with the shared heading's line boxes).
