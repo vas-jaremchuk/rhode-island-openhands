@@ -1,0 +1,25 @@
+# Keep the build context small and free of runtime state and secrets. The
+# database and the media library are volumes (QUESTIONS Q-8), `.env` holds
+# credentials, and the asset bundle is built inside the image.
+.git
+.github
+.openhands
+.agents
+.env
+.env.*
+data
+public/uploads
+public/apos-frontend
+public/modules
+apos-build
+locales
+node_modules
+test
+test-results
+playwright-report
+reference
+docs
+scripts
+*.log
+npm-debug.log*
+.DS_Store
