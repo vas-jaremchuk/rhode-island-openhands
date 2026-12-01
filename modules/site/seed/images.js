@@ -18,7 +18,9 @@ export default [
     alt: ''
   },
   {
-    file: 'hero-background.jpg',
+    // WebP: the hero is the LCP element and the budget in
+    // reference/spec/04-frontend.md §Performance budget names a WebP source.
+    file: 'hero-background.webp',
     title: 'Hero background',
     alt: ''
   },

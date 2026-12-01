@@ -7,7 +7,7 @@
 // from source and the stylesheet is the one the page already loaded.
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
-import { checkA11y } from './helpers.mjs';
+import { checkA11y, serveModule } from './helpers.mjs';
 
 const PLAYER = new URL('../../modules/asset/ui/src/js/carousel.js', import.meta.url);
 const DESKTOP = 1200;
@@ -47,12 +47,11 @@ function fixture({
 // runs the module from source, exposing it for a second call.
 async function install(page, markup, { twice = false } = {}) {
   const source = await readFile(PLAYER, 'utf8');
+  const url = await serveModule(page, 'carousel', source);
   await page.evaluate(async ({
-    source, markup, twice
+    url, markup, twice
   }) => {
-    const blobUrl = URL.createObjectURL(new Blob([ source ], { type: 'text/javascript' }));
-    const module = await import(blobUrl);
-    URL.revokeObjectURL(blobUrl);
+    const module = await import(url);
 
     const container = document.createElement('div');
     container.className = 'container';
@@ -74,7 +73,7 @@ async function install(page, markup, { twice = false } = {}) {
       module.initCarousel(element);
     }
   }, {
-    source,
+    url,
     markup,
     twice
   });

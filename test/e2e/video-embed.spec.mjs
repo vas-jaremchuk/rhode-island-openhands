@@ -7,6 +7,7 @@
 // is imported from source. The page itself supplies the real stylesheet.
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
+import { serveModule } from './helpers.mjs';
 
 const PLAYER = new URL('../../modules/asset/ui/src/js/video-embed.js', import.meta.url);
 const VIDEO_URL = 'https://www.youtube.com/watch?v=YqP8s2M4xig';
@@ -39,12 +40,11 @@ function embed({
 // freshly added markup.
 async function install(page, markup, { twice = false } = {}) {
   const source = await readFile(PLAYER, 'utf8');
+  const url = await serveModule(page, 'video-embed', source);
   await page.evaluate(async ({
-    source, markup, twice
+    url, markup, twice
   }) => {
-    const blobUrl = URL.createObjectURL(new Blob([ source ], { type: 'text/javascript' }));
-    const module = await import(blobUrl);
-    URL.revokeObjectURL(blobUrl);
+    const module = await import(url);
     window.initVideoEmbed = module.initVideoEmbed;
 
     const container = document.createElement('div');
@@ -62,7 +62,7 @@ async function install(page, markup, { twice = false } = {}) {
       module.initVideoEmbed(element);
     }
   }, {
-    source,
+    url,
     markup,
     twice
   });

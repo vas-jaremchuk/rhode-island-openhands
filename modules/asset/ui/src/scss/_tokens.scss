@@ -26,10 +26,12 @@
   --g-navy: linear-gradient(1.38deg, #041C2C 2.37%, #002855 72.77%);
   --g-contact: linear-gradient(to bottom, #EFF2F4, #FFFFFF);
 
-  // §Typography — families. Libre Franklin replaces BentonSans (Q-1).
-  --f-display: 'Roboto Condensed', 'Arial Narrow', sans-serif;
-  --f-body: Roboto, system-ui, sans-serif;
-  --f-alt: 'Libre Franklin', Roboto, sans-serif;
+  // §Typography — families. Libre Franklin replaces BentonSans (Q-1). The
+  // `* Fallback` faces in `_fonts.scss` carry the `size-adjust` metrics, so the
+  // browser paints them at the right size before the WOFF2 files arrive.
+  --f-display: 'Roboto Condensed', 'Roboto Condensed Fallback', 'Arial Narrow', sans-serif;
+  --f-body: Roboto, 'Roboto Fallback', system-ui, sans-serif;
+  --f-alt: 'Libre Franklin', 'Libre Franklin Fallback', Roboto, sans-serif;
 
   // §Layout — container widths, gutters and section padding.
   --container: 1100px;
