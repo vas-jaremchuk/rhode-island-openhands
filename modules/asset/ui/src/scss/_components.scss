@@ -52,9 +52,11 @@
     background: var(--c-blue-mid);
   }
 
-  // §Components: 3 px --c-yellow outline, offset 2.
+  // §Accessibility: 3 px ring, offset 2. Solid buttons sit on the white and
+  // light-grey sections, where --c-blue is the ring with 3:1 against its
+  // neighbours; the dark-background variants override it to --c-yellow.
   &:focus-visible {
-    outline: 3px solid var(--c-yellow);
+    outline: 3px solid var(--c-blue);
     outline-offset: 2px;
   }
 
@@ -69,11 +71,18 @@
   background: transparent;
   border: 2px solid var(--c-yellow);
   padding: 0 36px;
+
+  // §Accessibility: yellow is the ring on the navy section; blue would be
+  // 1.6:1 against it.
+  &:focus-visible {
+    outline-color: var(--c-yellow);
+  }
 }
 
 // §Components `button--outline-white` (header CONTACT US): 1 px white border,
 // radius 1, 116 × 32, `nav` style. Hidden below `lg` by the header (Q-5).
 .c-btn--outline-white {
+  position: relative;
   min-block-size: 32px;
   // §Components: the 116 × 32 frame, so the 42 px nav line box overflows the
   // box instead of stretching it.
@@ -91,6 +100,21 @@
   &:hover {
     background: transparent;
   }
+
+  // §Accessibility: the 32 px design box keeps its size while the hit area
+  // grows to 44 px tall (7 px above and below the 30 px padding box), inside
+  // the 65 px utility row.
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block: -7px;
+    inset-inline: 0;
+  }
+
+  // §Accessibility: the ring is yellow on the dark utility row.
+  &:focus-visible {
+    outline-color: var(--c-yellow);
+  }
 }
 
 // §Components: the 24 px Feather arrow inside a button.
@@ -102,7 +126,18 @@
 // §Components `link-more`: the `link` type style, blue.
 .c-link-more {
   @extend .t-link;
+  position: relative;
   color: var(--c-blue);
+
+  // §Accessibility: the `link` line box is 18 px tall. The hit area grows to
+  // 44 px, centred on the text, without moving it: the cards leave at least
+  // 24 px of gap above the link (`.s-community__more`, `.s-news__more`).
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block: -13px;
+    inset-inline: 0;
+  }
 }
 
 // Icons are decorative unless the caller passes a label; the size comes from
@@ -366,13 +401,16 @@
 .c-form-field {
   position: relative;
   block-size: 56px;
-  padding: 7px 14px;
+  // §Accessibility: no block padding here. The control fills the box (54 px
+  // after the border) and carries the 7 px inset itself, so its own hit area —
+  // and the area a click focuses — is 44 px or taller.
+  padding: 0 14px;
   border: 1px solid var(--c-text);
   border-radius: 8px;
   background: var(--c-white);
 
   @include mq(lg) {
-    padding: 7px 34px;
+    padding: 0 34px;
   }
 
   // §Accessibility: the focus ring is blue on the light section.
@@ -415,7 +453,9 @@
 .c-form-field__control {
   inline-size: 100%;
   block-size: 100%;
-  padding: 0;
+  // §Components `form-field`: the 7 px inset from the box's top and bottom.
+  // The control owns it so the whole inner box is a click target.
+  padding: 7px 0;
   border: 0;
   background: transparent;
   color: var(--c-text);
@@ -429,7 +469,9 @@
 .c-form-field:focus-within .c-form-field__control,
 .c-form-field:has(.c-form-field__control:not(:placeholder-shown)) .c-form-field__control,
 .c-form-field:has(select.c-form-field__control:valid) .c-form-field__control {
-  padding-block-start: 14px;
+  // §Accessibility: 7 px base + 14 px, so the text keeps the design's position
+  // under the floated label.
+  padding-block-start: 21px;
 }
 
 // §Components `form-field`: the select has a 16 px chevron-down at the right.
@@ -560,9 +602,19 @@ select.c-form-field__control {
 .c-header__link {
   @extend .t-nav;
 
+  position: relative;
   color: var(--c-white);
   text-decoration: none;
   white-space: nowrap;
+
+  // §Accessibility: the 42 px line box becomes a 44 px hit area, inside the
+  // 65 px utility row.
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block: -1px;
+    inset-inline: 0;
+  }
 
   // §Accessibility: the focus ring is yellow on dark backgrounds.
   &:focus-visible {

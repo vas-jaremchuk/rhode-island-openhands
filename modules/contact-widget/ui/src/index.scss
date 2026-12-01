@@ -96,7 +96,18 @@
 }
 
 .s-contact__email {
+  // §Accessibility: the link's 25 px line box grows to a 44 px hit area
+  // downward, into the free space under the media column, without moving the
+  // text.
+  position: relative;
   color: var(--c-text);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block: 0 -19px;
+    inset-inline: 0;
+  }
 }
 
 @media (min-width: 1200px) {
