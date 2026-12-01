@@ -1,6 +1,6 @@
 # Figma assets (exported 2026-11-24)
 
-Exported from Figma file `SVn1hZEKjBfErrEuv2A3ou`, frames `1440 Home` (`2279:53`) and `375 Home` (`2161:235`). Photos are JPEG (quality 85, long side ≤ 2000 px). The footer has no asset: in Figma it is a plain `#041C2C` block (Q-6). Carousel chevrons, news icons and `globe` come from the icon sprite (Font Awesome Free, Q-2), not from here.
+Exported from Figma file `SVn1hZEKjBfErrEuv2A3ou`, frames `1440 Home` (`2279:53`) and `375 Home` (`2161:235`). Photos are JPEG (quality 85, long side ≤ 2000 px), except the hero background, which is WebP. The footer has no asset: in Figma it is a plain `#041C2C` block (Q-6). Carousel chevrons, news icons and `globe` come from the icon sprite (Font Awesome Free, Q-2), not from here.
 
 | File | Size (px) | Use |
 |------|-----------|-----|
@@ -24,7 +24,7 @@ Exported from Figma file `SVn1hZEKjBfErrEuv2A3ou`, frames `1440 Home` (`2279:53`
 | `facility-video-poster.jpg` | 1440×1064 | Facility video poster, node `2279:175` |
 | `header-wordmark-375.svg` | 126×11 | Header wordmark on mobile 126×11, node `2161:237` |
 | `header-wordmark.svg` | 252×22 | Header wordmark 252×22, node `2279:256` |
-| `hero-background.jpg` | 1920×1080 | Hero background photo (under `--g-brand` at 70%), node `2279:191` |
+| `hero-background.webp` | 1920×1080 | Hero background photo (under `--g-brand` at 70%), node `2279:191`; WebP for the LCP budget (`04-frontend.md` §Performance budget) |
 | `hero-lockup.svg` | 410.87×296.3 | Hero 100-year lock-up, 411×296, node `2279:192` |
 | `hero-mark-375.svg` | 203×147 | Hero lock-up on mobile, 203×147, node `2161:254` |
 | `impact-background.jpg` | 1000×667 | Impact background photo (under `--g-brand` at 70%), node `2279:147` |

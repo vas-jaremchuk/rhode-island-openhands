@@ -38,3 +38,33 @@
   src: url('@fontsource-variable/libre-franklin/files/libre-franklin-latin-wght-normal.woff2') format('woff2-variations');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+
+// Metric-matched fallbacks — reference/spec/04-frontend.md §Performance budget:
+// "CLS < 0.05 (… fonts with `size-adjust` fallbacks)". While a WOFF2 is still
+// downloading, `font-display: swap` paints the fallback; without matching
+// metrics the swap moves the text and counts towards CLS. `size-adjust` scales
+// the fallback's glyphs by the ratio of the custom face's average advance width
+// to the fallback's, so the line boxes keep their size. The values are the
+// published capsize/Next.js fallback metrics for each pair and only apply
+// before the custom font arrives.
+//
+// Arial and Arial Narrow are not installed everywhere; the next family in each
+// stack (system-ui, sans-serif) then takes over unchanged.
+
+@font-face {
+  font-family: 'Roboto Fallback';
+  src: local('Arial'), local('Liberation Sans');
+  size-adjust: 100.28%;
+}
+
+@font-face {
+  font-family: 'Roboto Condensed Fallback';
+  src: local('Arial Narrow'), local('Liberation Sans Narrow');
+  size-adjust: 100%;
+}
+
+@font-face {
+  font-family: 'Libre Franklin Fallback';
+  src: local('Arial'), local('Liberation Sans');
+  size-adjust: 97.28%;
+}

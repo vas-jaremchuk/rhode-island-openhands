@@ -166,7 +166,10 @@ test.describe('home page', () => {
       original = await impactVideoUrl(api);
       await setImpactVideoUrl(api, VIDEO_EDITED);
 
-      await page.goto('/');
+      // Anonymous pages are cached for five minutes (reference/spec/
+      // 01-architecture.md §Caching), so a fresh URL reads the server instead of
+      // this browser's cached response.
+      await page.goto(`/?published=${Date.now()}`);
       await expect(section(page, 'impact').locator('[data-video-embed]'))
         .toHaveAttribute('data-video-url', VIDEO_EDITED);
     } finally {

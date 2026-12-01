@@ -16,6 +16,56 @@
 // inside Apostrophe's refreshable region so edits update it.
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
+import { fontAssets } from '../lib/fonts.js';
+import { heroBackground } from '../lib/hero-preload.js';
+
+// Font preloads — reference/spec/04-frontend.md §Performance budget: the three
+// self-hosted WOFF2 files are discovered only when the stylesheet is parsed, so
+// the browser starts them a round trip late and the first paint can shift from
+// the fallback face. Preloading them with `crossorigin` (fonts are always
+// fetched in CORS mode, even same-origin) removes that delay. The URLs come
+// from the build manifest because the asset build hashes the filenames
+// (`lib/fonts.js`); a site that has not been built yet simply has no preloads.
+// `fetchpriority="low"` keeps the fonts behind the hero image, which is the LCP
+// element; the `size-adjust` fallbacks (`_fonts.scss`) cover the later swap.
+function FontPreloads({ apos }) {
+  const urls = fontAssets(apos.asset.currentBuildManifest?.entrypoints)
+    .map((asset) => apos.asset.url(`/${asset}`));
+  return (
+    <>
+      {urls.map((href) => (
+        <link
+          rel='preload'
+          as='font'
+          type='font/woff2'
+          href={href}
+          crossorigin='anonymous'
+          fetchpriority='low'
+        />
+      ))}
+    </>
+  );
+}
+
+// The hero background is the LCP element; the `<img>` in the widget is found
+// after the stylesheet, so the head discovers the same `srcset`/`sizes` first
+// (reference/spec/04-frontend.md §Performance budget).
+function HeroPreload({ data, apos }) {
+  const image = heroBackground(data.page);
+  if (!image) {
+    return null;
+  }
+  return (
+    <link
+      rel='preload'
+      as='image'
+      href={apos.attachment.url(image.attachment, { size: 'full' })}
+      imagesrcset={apos.image.srcset(image.attachment) || undefined}
+      imagesizes='100vw'
+      fetchpriority='high'
+    />
+  );
+}
 
 // <head> metadata from the Global SEO group. The canonical URL is the page's
 // own path under the site's base URL, so a preview or edit query string never
@@ -67,7 +117,13 @@ export default function (data, { Extend, apos }) {
     <Extend
       templateName={data.outerLayout}
       title={title}
-      extraHead={<Meta global={global} data={data} apos={apos} />}
+      extraHead={(
+        <>
+          <HeroPreload data={data} apos={apos} />
+          <FontPreloads apos={apos} />
+          <Meta global={global} data={data} apos={apos} />
+        </>
+      )}
       beforeMain={<Header global={global} apos={apos} />}
       main={<main className='c-main'>{data.main}</main>}
       afterMain={<Footer />}

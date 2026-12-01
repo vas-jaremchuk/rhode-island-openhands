@@ -31,3 +31,16 @@ export async function checkA11y(page, selector) {
 export function section(page, name) {
   return page.locator(`section.s-${name}`);
 }
+
+// The CSP allows scripts only from the site itself, so a component test that
+// imports a module from source serves it from a same-origin URL instead of a
+// `blob:` one, which `script-src 'self'` blocks.
+export async function serveModule(page, name, source) {
+  const url = `/__test__/${name}.js?${Date.now()}`;
+  await page.route(`**/__test__/${name}.js*`, (route) => route.fulfill({
+    status: 200,
+    contentType: 'text/javascript',
+    body: source
+  }));
+  return url;
+}
